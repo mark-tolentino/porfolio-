@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mark Angelo Tolentino — AWS Cloud Engineer, DevOps &amp; AI Automation</title>
+    <meta
+      name="description"
+      content="Portfolio of Mark Angelo Tolentino, an IT professional specializing in AWS Cloud Infrastructure, DevOps, Linux Server Administration, Web Development, and AI-Powered Workflow Automation."
+    />
+    <meta
+      name="keywords"
+      content="Mark Angelo Tolentino, AWS Cloud Engineer, DevOps Engineer, Linux Server Administrator, Laravel Developer, Vue.js, React.js, n8n Workflow Automation, AI Automation"
+    />
+    <meta name="author" content="Mark Angelo Tolentino" />
+    <meta name="theme-color" content="#060a14" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mark Angelo Tolentino — Cloud, DevOps &amp; AI Automation Portfolio" />
+    <meta
+      property="og:description"
+      content="Building scalable cloud infrastructure, full-stack web applications, and AI-powered workflow automation systems."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mark Angelo Tolentino — AWS Cloud Engineer &amp; DevOps Specialist" />
+    <meta
+      name="twitter:description"
+      content="AWS Cloud Infrastructure, Linux Server Administration, Full-Stack Web Development, and n8n AI Workflow Automation."
+    />
+
+    <!-- Google Fonts: Poppins (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Architecture labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Header: 3-Zone Top Bar Contract -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Single-line Brand Wordmark -->
+        <a href="#hero" class="brand-wordmark">Mark Angelo Tolentino</a>
+
+        <!-- Zone 2: Concise single-line navigation links -->
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link" data-nav="about">About</a>
+          <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+          <a href="#services" class="nav-link" data-nav="services">Services</a>
+          <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+          <a href="#tech-stack" class="nav-link" data-nav="tech-stack">Tech Stack</a>
+        </nav>
+
+        <!-- Zone 3: Single Primary Action + Mobile Menu Trigger -->
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-sm header-cta">Contact Me</a>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav class="mobile-nav" aria-label="Mobile Navigation">
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#skills" class="mobile-nav-link">Skills</a>
+          <a href="#services" class="mobile-nav-link">Services</a>
+          <a href="#projects" class="mobile-nav-link">Projects</a>
+          <a href="#tech-stack" class="mobile-nav-link">Tech Stack</a>
+          <a href="#contact" class="btn btn-primary mobile-nav-cta">Contact Me</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section" id="hero">
+        <div class="ambient-glow ambient-glow-blue" aria-hidden="true"></div>
+        <div class="ambient-glow ambient-glow-purple" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="hero-roles">
+              <span>AWS Cloud Engineer</span>
+              <span class="sep" aria-hidden="true">|</span>
+              <span>DevOps</span>
+              <span class="sep" aria-hidden="true">|</span>
+              <span>Web Developer</span>
+              <span class="sep" aria-hidden="true">|</span>
+              <span>AI Automation</span>
+            </p>
+
+            <h1 class="hero-title">MARK ANGELO TOLENTINO</h1>
+
+            <p class="hero-intro">
+              I am an IT professional with hands-on experience in AWS Cloud Infrastructure, DevOps,
+              Linux Server Administration, Web Development, and AI-Powered Automation. I specialize
+              in building, deploying, maintaining, and optimizing scalable applications and cloud
+              infrastructure while helping businesses automate workflows and improve operational
+              efficiency.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                <span>View My Projects</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Cloud Infrastructure Architecture Graphic -->
+          <div class="hero-visual reveal" aria-label="Cloud and Automation Architecture Diagram">
+            <div class="arch-canvas glass-surface">
+              <div class="arch-grid-bg" aria-hidden="true"></div>
+
+              <!-- Layer 1: Edge & Security -->
+              <div class="arch-layer">
+                <div class="arch-layer-label">Edge &amp; Security</div>
+                <div class="arch-nodes-row">
+                  <button type="button" class="arch-node" data-arch-node="cloudflare">
+                    <span class="arch-node-icon icon-cyan">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-text">
+                      <strong>Cloudflare DNS &amp; CDN</strong>
+                      <small>SSL · Edge Cache</small>
+                    </span>
+                  </button>
+
+                  <button type="button" class="arch-node" data-arch-node="waf">
+                    <span class="arch-node-icon icon-blue">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-text">
+                      <strong>AWS WAF &amp; ELB</strong>
+                      <small>Traffic Filtering · Routing</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Flow Connector -->
+              <div class="arch-connector" aria-hidden="true">
+                <span class="connector-line"></span>
+                <span class="connector-pulse"></span>
+              </div>
+
+              <!-- Layer 2: Compute & Application -->
+              <div class="arch-layer">
+                <div class="arch-layer-label">Compute &amp; Application</div>
+                <div class="arch-nodes-row">
+                  <button type="button" class="arch-node active" data-arch-node="compute">
+                    <span class="arch-node-icon icon-blue">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                        <line x1="6" x2="6.01" y1="6" y2="6" />
+                        <line x1="6" x2="6.01" y1="18" y2="18" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-text">
+                      <strong>EC2 · ECS · Ubuntu</strong>
+                      <small>Apache · Laravel · APIs</small>
+                    </span>
+                  </button>
+
+                  <button type="button" class="arch-node" data-arch-node="frontend">
+                    <span class="arch-node-icon icon-cyan">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-text">
+                      <strong>Web Frontend</strong>
+                      <small>Vue.js · React.js · S3</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Flow Connector -->
+              <div class="arch-connector" aria-hidden="true">
+                <span class="connector-line"></span>
+                <span class="connector-pulse delay-1"></span>
+              </div>
+
+              <!-- Layer 3: Data & AI Automation -->
+              <div class="arch-layer">
+                <div class="arch-layer-label">Data &amp; AI Automation</div>
+                <div class="arch-nodes-row">
+                  <button type="button" class="arch-node" data-arch-node="data">
+                    <span class="arch-node-icon icon-purple">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                        <path d="M3 12A9 3 0 0 0 21 12" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-text">
+                      <strong>RDS · ElastiCache · SQS</strong>
+                      <small>MySQL · Caching · Queues</small>
+                    </span>
+                  </button>
+
+                  <button type="button" class="arch-node" data-arch-node="automation">
+                    <span class="arch-node-icon icon-purple">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 8V4H8" />
+                        <rect width="16" height="12" x="4" y="8" rx="2" />
+                        <path d="M2 14h2" />
+                        <path d="M20 14h2" />
+                        <path d="M15 13v2" />
+                        <path d="M9 13v2" />
+                      </svg>
+                    </span>
+                    <span class="arch-node-text">
+                      <strong>n8n &amp; OpenAI API</strong>
+                      <small>Webhooks · Process Automation</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Node Caption -->
+              <div class="arch-inspector" id="arch-inspector" aria-live="polite">
+                <span class="arch-inspector-title" id="arch-inspector-title">Compute &amp; Hosting Layer</span>
+                <span class="arch-inspector-desc" id="arch-inspector-desc">
+                  Ubuntu Linux servers and containerized workloads serving Laravel REST APIs behind Apache and Elastic Load Balancing.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section class="section section-tinted" id="about">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Background &amp; Focus</p>
+            <h2 class="section-title">About Me</h2>
+          </div>
+
+          <div class="about-layout">
+            <div class="about-prose reveal">
+              <p>
+                I am a technology enthusiast and IT professional with practical experience in cloud
+                computing, server infrastructure, application development, and workflow automation.
+              </p>
+              <p>
+                My experience covers managing AWS cloud services, configuring and maintaining Ubuntu
+                servers, deploying web applications, integrating APIs, and developing automation
+                workflows using n8n.
+              </p>
+              <p>
+                I also work as a freelance web developer, building backend APIs and frontend
+                applications using modern development technologies.
+              </p>
+              <p>
+                I enjoy solving technical problems, improving system performance, and developing
+                solutions that help businesses operate more efficiently.
+              </p>
+            </div>
+
+            <aside class="about-pillars reveal" aria-label="Core Disciplines">
+              <div class="pillar-card glass-surface">
+                <div class="pillar-icon icon-blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Cloud Architecture</h3>
+                  <p>Scalable compute, managed databases, storage, caching, and edge protection on AWS.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card glass-surface">
+                <div class="pillar-icon icon-cyan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="m9 8 4 4-4 4" />
+                    <path d="M14 16h2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Linux &amp; DevOps</h3>
+                  <p>Ubuntu server hardening, Apache configuration, SSL, DNS, and zero-downtime deployment.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card glass-surface">
+                <div class="pillar-icon icon-blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Full-Stack Engineering</h3>
+                  <p>Clean REST APIs in Laravel paired with responsive Vue.js and React.js interfaces.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card glass-surface">
+                <div class="pillar-icon icon-purple">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4" />
+                    <path d="m16.2 7.8 2.9-2.9" />
+                    <path d="M18 12h4" />
+                    <path d="m16.2 16.2 2.9 2.9" />
+                    <path d="M12 18v4" />
+                    <path d="m4.9 19.1 2.9-2.9" />
+                    <path d="M2 12h4" />
+                    <path d="m4.9 4.9 2.9 2.9" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>AI &amp; Workflow Automation</h3>
+                  <p>End-to-end process automation connecting n8n, OpenAI API, webhooks, and business apps.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-header section-header-row reveal">
+            <div>
+              <p class="section-kicker">Technical Capabilities</p>
+              <h2 class="section-title">Skills &amp; Expertise</h2>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
+              <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-skill-filter="all">
+                All Skills
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="aws">
+                AWS Cloud
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="devops">
+                DevOps &amp; Servers
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="web">
+                Web Development
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">
+                AI &amp; Automation
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skills-grid">
+            <!-- AWS Cloud (8) -->
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Amazon EC2</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Amazon RDS</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">AWS WAF</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Elastic Load Balancing (ELB)</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Amazon ECS</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Amazon ElastiCache</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Amazon SQS</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="aws">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Amazon S3</h3>
+                <p class="skill-cat">AWS Cloud</p>
+              </div>
+            </article>
+
+            <!-- DevOps & Server Administration (8) -->
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Ubuntu / Linux Server Administration</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Apache Web Server</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Server Deployment and Maintenance</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Application Hosting</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">DNS Configuration</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">SSL Configuration</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Cloudflare DNS, CDN &amp; Security</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="devops">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Server Troubleshooting</h3>
+                <p class="skill-cat">DevOps &amp; Servers</p>
+              </div>
+            </article>
+
+            <!-- Web Development (10) -->
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">PHP</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Laravel</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" x2="12" y1="22" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Vue.js</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">React.js</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">JavaScript</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">HTML5</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 10.27 7 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">CSS3</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">MySQL</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/><path d="m13 8 4 4-4 4"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">REST API Development</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">API Integration</h3>
+                <p class="skill-cat">Web Development</p>
+              </div>
+            </article>
+
+            <!-- AI & Workflow Automation (7) -->
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 10.5 15"/><path d="M15.5 7.5 13.5 15"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">n8n Workflow Automation</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">AI-Powered Automation</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 12 2.1 9.1"/><path d="m12 12 3.9 7.8"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">OpenAI API Integration</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Webhooks</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Third-Party API Integration</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Automated Notifications</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+
+            <article class="skill-card" data-category="automation">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+              </div>
+              <div class="skill-body">
+                <h3 class="skill-name">Business Process Automation</h3>
+                <p class="skill-cat">AI &amp; Automation</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section class="section section-tinted" id="services">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">What I Offer</p>
+            <h2 class="section-title">Services</h2>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card glass-surface reveal">
+              <div class="service-top">
+                <span class="service-index">01</span>
+                <div class="service-icon icon-blue" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">AWS Cloud Infrastructure</h3>
+              <p class="service-desc">
+                Cloud infrastructure setup, management, deployment, and optimization using AWS
+                services.
+              </p>
+              <p class="service-meta">EC2 · RDS · ELB · ECS · WAF · S3</p>
+            </article>
+
+            <article class="service-card glass-surface reveal">
+              <div class="service-top">
+                <span class="service-index">02</span>
+                <div class="service-icon icon-cyan" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                    <line x1="6" x2="6.01" y1="6" y2="6" />
+                    <line x1="6" x2="6.01" y1="18" y2="18" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">DevOps &amp; Server Management</h3>
+              <p class="service-desc">
+                Ubuntu server administration, Apache configuration, deployment, troubleshooting, and
+                infrastructure maintenance.
+              </p>
+              <p class="service-meta">Ubuntu · Apache · SSL · DNS · Cloudflare</p>
+            </article>
+
+            <article class="service-card glass-surface reveal">
+              <div class="service-top">
+                <span class="service-index">03</span>
+                <div class="service-icon icon-blue" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">Web Development</h3>
+              <p class="service-desc">
+                Building responsive websites, web applications, backend APIs, and database-driven
+                systems using Laravel, Vue.js, and React.js.
+              </p>
+              <p class="service-meta">Laravel · PHP · Vue.js · React.js · MySQL</p>
+            </article>
+
+            <article class="service-card glass-surface reveal">
+              <div class="service-top">
+                <span class="service-index">04</span>
+                <div class="service-icon icon-purple" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="12" cy="18" r="3" />
+                    <path d="M8.5 7.5 10.5 15" />
+                    <path d="M15.5 7.5 13.5 15" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">AI &amp; Workflow Automation</h3>
+              <p class="service-desc">
+                Creating automated workflows using n8n, AI integrations, APIs, and webhooks to
+                reduce repetitive manual tasks.
+              </p>
+              <p class="service-meta">n8n · OpenAI API · Webhooks · Integrations</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Showcase Section -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header section-header-row reveal">
+            <div>
+              <p class="section-kicker">Selected Capabilities &amp; Solutions</p>
+              <h2 class="section-title">Project Showcase</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+              <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-project-filter="all">
+                All Domains
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="cloud">
+                Cloud
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="web">
+                Web Apps
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="server">
+                Servers
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="ai">
+                AI Automation
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1: AWS Cloud Infrastructure -->
+            <article class="project-card glass-surface reveal" data-project-category="cloud">
+              <div class="project-thumb thumb-cloud" aria-hidden="true">
+                <div class="thumb-diagram">
+                  <div class="diagram-box diagram-edge">
+                    <span>Cloudflare</span>
+                    <span>AWS WAF</span>
+                  </div>
+                  <div class="diagram-arrow">↓</div>
+                  <div class="diagram-box diagram-elb">
+                    <span>Elastic Load Balancing (ELB)</span>
+                  </div>
+                  <div class="diagram-arrow">↓</div>
+                  <div class="diagram-row">
+                    <span class="diagram-chip">Amazon EC2 / ECS</span>
+                    <span class="diagram-chip">Amazon RDS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <p class="project-meta">AWS Cloud · Security · High Availability</p>
+                <h3 class="project-title">AWS Cloud Infrastructure</h3>
+                <ul class="project-list">
+                  <li>Cloud server deployment and management.</li>
+                  <li>Database infrastructure using Amazon RDS.</li>
+                  <li>Cloud security using AWS WAF and Cloudflare.</li>
+                  <li>Load balancing and application hosting.</li>
+                </ul>
+                <button
+                  type="button"
+                  class="project-action"
+                  data-modal-project="cloud"
+                >
+                  <span>Inspect Architecture</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 2: Web Application Development -->
+            <article class="project-card glass-surface reveal" data-project-category="web">
+              <div class="project-thumb thumb-web" aria-hidden="true">
+                <div class="thumb-code-window">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="code-lines">
+                    <div class="code-line"><span class="c-purple">Route</span>::apiResource(<span class="c-cyan">'/projects'</span>, Controller::class);</div>
+                    <div class="code-line"><span class="c-blue">const</span> app = <span class="c-cyan">createApp</span>(FrontendUI);</div>
+                    <div class="code-line"><span class="c-purple">await</span> fetch(<span class="c-cyan">'/api/v1/resources'</span>);</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <p class="project-meta">Laravel · Vue.js · React.js · MySQL</p>
+                <h3 class="project-title">Web Application Development</h3>
+                <ul class="project-list">
+                  <li>Laravel REST API development.</li>
+                  <li>Vue.js and React.js frontend applications.</li>
+                  <li>Database-driven web applications.</li>
+                  <li>Full-stack application deployment.</li>
+                </ul>
+                <button
+                  type="button"
+                  class="project-action"
+                  data-modal-project="web"
+                >
+                  <span>Inspect Architecture</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 3: Server Administration -->
+            <article class="project-card glass-surface reveal" data-project-category="server">
+              <div class="project-thumb thumb-server" aria-hidden="true">
+                <div class="thumb-terminal">
+                  <div class="terminal-head">ubuntu@prod-host</div>
+                  <div class="terminal-body">
+                    <div class="term-row"><span class="c-cyan">$</span> sudo a2ensite app-ssl.conf</div>
+                    <div class="term-row"><span class="c-cyan">$</span> certbot --apache -d domain.tld</div>
+                    <div class="term-row"><span class="c-blue">systemctl</span> reload apache2</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <p class="project-meta">Ubuntu Linux · Apache · DNS · SSL</p>
+                <h3 class="project-title">Server Administration</h3>
+                <ul class="project-list">
+                  <li>Ubuntu server configuration.</li>
+                  <li>Apache virtual host configuration.</li>
+                  <li>SSL and DNS management.</li>
+                  <li>Production deployment and troubleshooting.</li>
+                </ul>
+                <button
+                  type="button"
+                  class="project-action"
+                  data-modal-project="server"
+                >
+                  <span>Inspect Architecture</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 4: AI Workflow Automation -->
+            <article class="project-card glass-surface reveal" data-project-category="ai">
+              <div class="project-thumb thumb-ai" aria-hidden="true">
+                <div class="thumb-flow">
+                  <span class="flow-step">Webhook</span>
+                  <span class="flow-link">→</span>
+                  <span class="flow-step flow-step-accent">OpenAI</span>
+                  <span class="flow-link">→</span>
+                  <span class="flow-step">n8n Router</span>
+                  <div class="flow-branches">
+                    <span>Google Sheets</span>
+                    <span>Telegram</span>
+                    <span>Social API</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <p class="project-meta">n8n · OpenAI API · Webhooks · APIs</p>
+                <h3 class="project-title">AI Workflow Automation</h3>
+                <ul class="project-list">
+                  <li>n8n workflow development.</li>
+                  <li>AI-powered workflow integrations.</li>
+                  <li>Automated social media publishing.</li>
+                  <li>Google Sheets, Telegram, and API integrations.</li>
+                </ul>
+                <button
+                  type="button"
+                  class="project-action"
+                  data-modal-project="ai"
+                >
+                  <span>Inspect Architecture</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technology Logo Section -->
+      <section class="section section-tinted" id="tech-stack">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Core Ecosystem</p>
+            <h2 class="section-title">Technologies I Work With</h2>
+          </div>
+
+          <div class="tech-grid">
+            <!-- AWS -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <path d="M14.5 24.5l-2.2-6.8h-2l2.6 8.2h2.2l1.6-5.2 1.6 5.2h2.2l2.6-8.2h-2l-2.2 6.8-1.6-5.2h-1.2l-1.6 5.2zm14.3-2.6c0-1.6-1.2-2.6-3.1-2.6-1.4 0-2.6.5-3.4 1.2l.9 1.4c.6-.5 1.4-.9 2.2-.9.9 0 1.4.4 1.4 1.1v.3c-.6-.2-1.3-.3-2-.3-1.9 0-3.2.9-3.2 2.4 0 1.4 1.1 2.3 2.7 2.3 1.1 0 1.9-.4 2.5-1.1v.9h2v-4.7zm-2 2.6c-.4.5-1.1.8-1.8.8-.8 0-1.3-.4-1.3-1 0-.7.6-1.1 1.6-1.1.5 0 1 .1 1.5.2v1.1zm11.2-2.5c0-1.6-1.3-2.7-3.3-2.7-1.9 0-3.2 1-3.2 2.4 0 1.3.9 2 2.5 2.4l1.1.3c.8.2 1.1.5 1.1.9 0 .5-.6.9-1.5.9-1 0-1.9-.4-2.6-.9l-.8 1.5c.9.7 2.1 1.1 3.4 1.1 2.1 0 3.5-1 3.5-2.5 0-1.3-.8-2-2.4-2.4l-1.2-.3c-.8-.2-1.1-.4-1.1-.8 0-.5.5-.8 1.3-.8.9 0 1.7.3 2.3.8l.9-1.5v.6z" fill="currentColor"/>
+                  <path d="M9 32.5c4.5 3.3 10.7 5 16.5 5 5.3 0 10.6-1.4 14.8-4.1.6-.4.1-1-.5-.8-4.8 1.9-9.8 2.8-14.5 2.8-5.1 0-10.8-1.2-15.6-3.7-.7-.4-1.3.3-.7.8z" fill="#FF9900"/>
+                  <path d="M41.7 30.8c-.6-.7-3.7-.3-5.1-.2-.4.1-.5-.3-.1-.6 2.5-1.8 6.6-1.3 7.1-.7.5.6-.1 4.8-2.5 6.8-.4.3-.7.1-.5-.3.5-1.2 1.7-4.3 1.1-5z" fill="#FF9900"/>
+                </svg>
+              </div>
+              <span class="tech-label">AWS</span>
+            </div>
+
+            <!-- Ubuntu -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <circle cx="24" cy="24" r="11" stroke="#E95420" stroke-width="4.2" stroke-dasharray="18 5"/>
+                  <circle cx="35.5" cy="14.5" r="3.4" fill="#E95420" stroke="#0b1120" stroke-width="1.5"/>
+                  <circle cx="11.5" cy="24" r="3.4" fill="#E95420" stroke="#0b1120" stroke-width="1.5"/>
+                  <circle cx="35.5" cy="33.5" r="3.4" fill="#E95420" stroke="#0b1120" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <span class="tech-label">Ubuntu</span>
+            </div>
+
+            <!-- Cloudflare -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <path d="M35.4 24.4c-.3-4.6-4.1-8.2-8.8-8.2-3.7 0-6.9 2.3-8.2 5.6-.8-.5-1.8-.8-2.8-.8-2.9 0-5.2 2.3-5.2 5.2 0 .3 0 .6.1.9-2.2.4-3.9 2.3-3.9 4.6 0 2.6 2.1 4.7 4.7 4.7h23.5c3.1 0 5.6-2.5 5.6-5.6 0-3-2.3-5.4-5-6.4z" fill="#F38020"/>
+                  <path d="M35.8 25.5c2.2 0 4 1.8 4 4s-1.8 4-4 4H26" stroke="#FAAE40" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="tech-label">Cloudflare</span>
+            </div>
+
+            <!-- Apache -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <path d="M34.5 9.5C27 11.5 18 19.5 14 31c-.8 2.3-1.4 4.8-1.8 7.5 1.8-2.4 3.8-4.5 6-6.2 3.7-2.8 8.3-4.5 11.5-8.2 3.1-3.6 4.7-9.1 4.8-14.6z" fill="url(#apacheGrad)"/>
+                  <path d="M12.2 38.5L26 20" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="apacheGrad" x1="14" y1="38" x2="34" y2="10" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#D22128"/>
+                      <stop offset="0.55" stop-color="#9E2064"/>
+                      <stop offset="1" stop-color="#5B3593"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <span class="tech-label">Apache</span>
+            </div>
+
+            <!-- Laravel -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <path d="M10 14l7-4 7 4v14l7-4v-6l7-4 6 3.5v8l-13 7.5v8l-14-8V18l-7-4z" stroke="#FF2D20" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M17 10v14l7 4M24 28l7-4M31 24v8l7-4" stroke="#FF2D20" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="tech-label">Laravel</span>
+            </div>
+
+            <!-- PHP -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <ellipse cx="24" cy="24" rx="19" ry="11" fill="#777BB4" fill-opacity="0.22" stroke="#777BB4" stroke-width="2"/>
+                  <text x="24" y="27.5" text-anchor="middle" fill="#A5ACE5" font-family="Poppins, sans-serif" font-weight="700" font-size="11.5">php</text>
+                </svg>
+              </div>
+              <span class="tech-label">PHP</span>
+            </div>
+
+            <!-- Vue.js -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <path d="M7 11h7l10 17.5L34 11h7L24 40 7 11z" fill="#41B883"/>
+                  <path d="M14 11h6l4 7 4-7h6L24 28.5 14 11z" fill="#35495E"/>
+                </svg>
+              </div>
+              <span class="tech-label">Vue.js</span>
+            </div>
+
+            <!-- React.js -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <circle cx="24" cy="24" r="3.2" fill="#61DAFB"/>
+                  <ellipse cx="24" cy="24" rx="17" ry="6.5" stroke="#61DAFB" stroke-width="2"/>
+                  <ellipse cx="24" cy="24" rx="17" ry="6.5" stroke="#61DAFB" stroke-width="2" transform="rotate(60 24 24)"/>
+                  <ellipse cx="24" cy="24" rx="17" ry="6.5" stroke="#61DAFB" stroke-width="2" transform="rotate(-60 24 24)"/>
+                </svg>
+              </div>
+              <span class="tech-label">React.js</span>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <rect x="8" y="8" width="32" height="32" rx="5" fill="#F7DF1E"/>
+                  <text x="27" y="34" text-anchor="middle" fill="#0F172A" font-family="Poppins, sans-serif" font-weight="700" font-size="14">JS</text>
+                </svg>
+              </div>
+              <span class="tech-label">JavaScript</span>
+            </div>
+
+            <!-- MySQL -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <ellipse cx="24" cy="13" rx="13" ry="5" stroke="#00758F" stroke-width="2.2" fill="#00758F" fill-opacity="0.18"/>
+                  <path d="M11 13v20c0 2.8 5.8 5 13 5s13-2.2 13-5V13" stroke="#00758F" stroke-width="2.2"/>
+                  <path d="M11 23c0 2.8 5.8 5 13 5s13-2.2 13-5" stroke="#F29111" stroke-width="2"/>
+                </svg>
+              </div>
+              <span class="tech-label">MySQL</span>
+            </div>
+
+            <!-- n8n -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <circle cx="11" cy="24" r="4" stroke="#EA4B71" stroke-width="2.2"/>
+                  <circle cx="24" cy="15" r="4" stroke="#EA4B71" stroke-width="2.2"/>
+                  <circle cx="24" cy="33" r="4" stroke="#EA4B71" stroke-width="2.2"/>
+                  <circle cx="37" cy="24" r="4" stroke="#EA4B71" stroke-width="2.2"/>
+                  <path d="M14.5 21.8l6-4.5M14.5 26.2l6 4.5M27.5 17.3l6 4.5M27.5 30.7l6-4.5" stroke="#EA4B71" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="tech-label">n8n</span>
+            </div>
+
+            <!-- OpenAI -->
+            <div class="tech-item reveal">
+              <div class="tech-logo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <path d="M24 9.5a5.5 5.5 0 0 1 9.5 3.8v11.4M36.5 16.8a5.5 5.5 0 0 1 1.5 10.1l-9.9 5.7M36.5 31.2a5.5 5.5 0 0 1-9.5 3.8l-9.9-5.7M24 38.5a5.5 5.5 0 0 1-9.5-3.8V23.3M11.5 31.2A5.5 5.5 0 0 1 10 21.1l9.9-5.7M11.5 16.8A5.5 5.5 0 0 1 21 13l9.9 5.7" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="tech-label">OpenAI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-info reveal">
+              <p class="section-kicker">Get In Touch</p>
+              <h2 class="section-title">Let's Work Together</h2>
+              <p class="contact-desc">
+                Have a project in mind, need help managing your cloud infrastructure, developing a
+                web application, or automating your business processes? Let's connect and discuss how
+                I can help.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-row">
+                  <span class="contact-label">Name</span>
+                  <span class="contact-value">Mark Angelo Tolentino</span>
+                </div>
+
+                <div class="contact-row">
+                  <span class="contact-label">Email</span>
+                  <div class="contact-email-group">
+                    <a href="mailto:mark.07tolentino@gmail.com" class="contact-link">
+                      mark.07tolentino@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      class="copy-btn"
+                      id="copy-email-btn"
+                      data-email="mark.07tolentino@gmail.com"
+                      aria-label="Copy email address"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <span class="contact-label">OnlineJobs.ph</span>
+                  <a
+                    href="https://www.onlinejobs.ph/jobseekers/info/5569220"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link"
+                  >
+                    onlinejobs.ph/jobseekers/info/5569220
+                  </a>
+                </div>
+
+                <div class="contact-row">
+                  <span class="contact-label">GitHub</span>
+                  <a
+                    href="https://github.com/mark-tolentino"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link"
+                  >
+                    github.com/mark-tolentino
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form glass-surface reveal" id="contact-form" novalidate>
+              <h3 class="form-title">Start a Conversation</h3>
+
+              <div class="form-group">
+                <label for="sender-name">Your Name</label>
+                <input
+                  type="text"
+                  id="sender-name"
+                  name="name"
+                  placeholder="Jane Doe"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="sender-email">Email Address</label>
+                <input
+                  type="email"
+                  id="sender-email"
+                  name="email"
+                  placeholder="jane@example.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="project-message">Project Details</label>
+                <textarea
+                  id="project-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Briefly describe your infrastructure, web app, or automation goals..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary btn-full">Compose Email Inquiry</button>
+                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-tagline">
+            Building scalable systems. Developing digital solutions. Automating possibilities.
+          </p>
+          <p class="footer-copy">&copy; 2026 Mark Angelo Tolentino. All Rights Reserved.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Links">
+          <a href="mailto:mark.07tolentino@gmail.com">Email</a>
+          <a
+            href="https://www.onlinejobs.ph/jobseekers/info/5569220"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            OnlineJobs.ph
+          </a>
+          <a
+            href="https://github.com/mark-tolentino"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Architecture Inspection Modal -->
+    <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog glass-surface">
+        <div class="modal-header">
+          <div>
+            <p class="modal-meta" id="modal-meta"></p>
+            <h3 class="modal-title" id="modal-title"></h3>
+          </div>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <p class="modal-summary" id="modal-summary"></p>
+        <ul class="modal-list" id="modal-list"></ul>
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn-primary" id="modal-contact-cta">Discuss Similar Solution</a>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
