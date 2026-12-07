@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initArchitectureInspector();
   initSkillFilters();
   initProjectFilters();
+  initClientGallerySwitchers();
   initProjectModal();
   initCopyEmail();
   initContactForm();
@@ -215,10 +216,44 @@ function initProjectFilters() {
       });
 
       cards.forEach((card) => {
-        const cat = card.getAttribute('data-project-category');
-        const show = filter === 'all' || cat === filter;
+        const rawCats = card.getAttribute('data-project-category') || '';
+        const categories = rawCats.split(/\s+/).filter(Boolean);
+        const show = filter === 'all' || (filter !== null && categories.includes(filter));
         card.classList.toggle('is-hidden', !show);
       });
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   6b. Client Card Screenshot Switcher
+   -------------------------------------------------------------------------- */
+function initClientGallerySwitchers() {
+  const thumbButtons = document.querySelectorAll('.client-shot-thumb[data-shot-target]');
+  if (!thumbButtons.length) return;
+
+  thumbButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-shot-target');
+      const src = btn.getAttribute('data-shot-src');
+      const alt = btn.getAttribute('data-shot-alt');
+      const caption = btn.getAttribute('data-shot-caption');
+      if (!targetId || !src) return;
+
+      const mainImg = document.getElementById(`${targetId}-active-img`);
+      const mainCaption = document.getElementById(`${targetId}-active-caption`);
+      if (mainImg) {
+        mainImg.setAttribute('src', src);
+        if (alt) mainImg.setAttribute('alt', alt);
+      }
+      if (mainCaption && caption) {
+        mainCaption.textContent = caption;
+      }
+
+      document
+        .querySelectorAll(`.client-shot-thumb[data-shot-target="${targetId}"]`)
+        .forEach((item) => item.classList.remove('active'));
+      btn.classList.add('active');
     });
   });
 }
@@ -228,12 +263,17 @@ function initProjectFilters() {
    -------------------------------------------------------------------------- */
 function initProjectModal() {
   const modal = document.getElementById('project-modal');
+  const dialog = document.getElementById('modal-dialog');
   const closeBtn = document.getElementById('modal-close');
   const contactCta = document.getElementById('modal-contact-cta');
   const titleEl = document.getElementById('modal-title');
   const metaEl = document.getElementById('modal-meta');
   const summaryEl = document.getElementById('modal-summary');
   const listEl = document.getElementById('modal-list');
+  const galleryEl = document.getElementById('modal-gallery');
+  const galleryImgEl = document.getElementById('modal-gallery-img');
+  const galleryCaptionEl = document.getElementById('modal-gallery-caption');
+  const galleryTabsEl = document.getElementById('modal-gallery-tabs');
   const triggers = document.querySelectorAll('[data-modal-project]');
 
   if (!modal || !closeBtn || !titleEl || !metaEl || !summaryEl || !listEl || !triggers.length) {
@@ -243,6 +283,40 @@ function initProjectModal() {
   let lastFocusedElement = null;
 
   const projectDetails = {
+    'client-1': {
+      meta: 'Client #1 · Community Web Platform · Full-Stack',
+      title: 'Facebook Page Project',
+      summary:
+        'A dark-themed community platform modeled after a Facebook Group experience, featuring a social feed, admin governance tools, integrated Messenger chat, and group notifications.',
+      items: [
+        'Community Feed & Group Landing Page with multi-image post layouts, likes, comments, nested replies, group shortcuts, and member roles.',
+        'Admin Workspace with overview stats, pending member approvals, member & role controls, auto-emails, audit logs, and customizable group identity/branding.',
+        'Real-Time Messenger interface supporting member search, conversation list, message timestamps, and Seller/Admin role badges.',
+        'Group Notifications center displaying pending member registrations, post likes, and direct navigation links.',
+      ],
+      screenshots: [
+        {
+          label: 'Feed',
+          src: './assets/aistudio/Landing_page_5346c548.png',
+          caption: 'Community Feed & Group Landing Page',
+        },
+        {
+          label: 'Admin Tools',
+          src: './assets/aistudio/admin_tools_b579fc26.png',
+          caption: 'Admin Workspace & Group Settings',
+        },
+        {
+          label: 'Messenger',
+          src: './assets/aistudio/messenger_5bbebd66.png',
+          caption: 'Real-Time Group Messenger',
+        },
+        {
+          label: 'Notifications',
+          src: './assets/aistudio/Notification_ed0c4f28.png',
+          caption: 'Group Notifications Center',
+        },
+      ],
+    },
     cloud: {
       meta: 'AWS Cloud · Security · High Availability',
       title: 'AWS Cloud Infrastructure',
@@ -293,6 +367,13 @@ function initProjectModal() {
     },
   };
 
+  const renderModalShot = (shot) => {
+    if (!galleryImgEl || !galleryCaptionEl) return;
+    galleryImgEl.setAttribute('src', shot.src);
+    galleryImgEl.setAttribute('alt', shot.caption);
+    galleryCaptionEl.textContent = shot.caption;
+  };
+
   const openModal = (key) => {
     const data = projectDetails[key];
     if (!data) return;
@@ -308,6 +389,40 @@ function initProjectModal() {
       li.textContent = text;
       listEl.appendChild(li);
     });
+
+    if (galleryEl && galleryTabsEl && dialog) {
+      galleryTabsEl.innerHTML = '';
+      if (Array.isArray(data.screenshots) && data.screenshots.length > 0) {
+        dialog.classList.add('has-gallery');
+        galleryEl.hidden = false;
+
+        // Match currently active thumbnail on the card if available
+        const activeImgEl = document.getElementById(`${key}-active-img`);
+        const activeSrc = activeImgEl ? activeImgEl.getAttribute('src') : null;
+        let initialIndex = data.screenshots.findIndex((s) => s.src === activeSrc);
+        if (initialIndex < 0) initialIndex = 0;
+
+        renderModalShot(data.screenshots[initialIndex]);
+
+        data.screenshots.forEach((shot, index) => {
+          const tabBtn = document.createElement('button');
+          tabBtn.type = 'button';
+          tabBtn.className = `modal-gallery-tab${index === initialIndex ? ' active' : ''}`;
+          tabBtn.textContent = shot.label;
+          tabBtn.addEventListener('click', () => {
+            renderModalShot(shot);
+            galleryTabsEl
+              .querySelectorAll('.modal-gallery-tab')
+              .forEach((btn) => btn.classList.remove('active'));
+            tabBtn.classList.add('active');
+          });
+          galleryTabsEl.appendChild(tabBtn);
+        });
+      } else {
+        dialog.classList.remove('has-gallery');
+        galleryEl.hidden = true;
+      }
+    }
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';

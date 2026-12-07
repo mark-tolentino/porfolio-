@@ -843,7 +843,10 @@
 
             <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
               <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-project-filter="all">
-                All Domains
+                All
+              </button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="client">
+                Client Work
               </button>
               <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="cloud">
                 Cloud
@@ -861,6 +864,116 @@
           </div>
 
           <div class="projects-grid">
+            <!-- Client #1: Facebook Page Project -->
+            <article class="project-card project-card-featured glass-surface reveal" data-project-category="client web">
+              <div class="client-media-stage">
+                <button
+                  type="button"
+                  class="client-main-shot"
+                  data-modal-project="client-1"
+                  aria-label="Open full-screen gallery for Facebook Page Project"
+                >
+                  <img
+                    id="client-1-active-img"
+                    src="./assets/aistudio/Landing_page_5346c548.png"
+                    alt="Facebook Page Project — Community Feed and Group Landing Page"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                  <span class="client-shot-caption" id="client-1-active-caption">Community Feed &amp; Group Landing Page</span>
+                </button>
+
+                <div class="client-shot-thumbs" role="group" aria-label="Facebook Page Project screenshots">
+                  <button
+                    type="button"
+                    class="client-shot-thumb active"
+                    data-shot-target="client-1"
+                    data-shot-src="./assets/aistudio/Landing_page_5346c548.png"
+                    data-shot-alt="Facebook Page Project — Community Feed and Group Landing Page"
+                    data-shot-caption="Community Feed &amp; Group Landing Page"
+                  >
+                    <img
+                      src="./assets/aistudio/Landing_page_5346c548.png"
+                      alt="Community Feed thumbnail"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span>Feed</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="client-shot-thumb"
+                    data-shot-target="client-1"
+                    data-shot-src="./assets/aistudio/admin_tools_b579fc26.png"
+                    data-shot-alt="Facebook Page Project — Admin Controls and Group Settings"
+                    data-shot-caption="Admin Workspace &amp; Group Settings"
+                  >
+                    <img
+                      src="./assets/aistudio/admin_tools_b579fc26.png"
+                      alt="Admin Tools thumbnail"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span>Admin Tools</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="client-shot-thumb"
+                    data-shot-target="client-1"
+                    data-shot-src="./assets/aistudio/messenger_5bbebd66.png"
+                    data-shot-alt="Facebook Page Project — Integrated Group Messenger Chat"
+                    data-shot-caption="Real-Time Group Messenger"
+                  >
+                    <img
+                      src="./assets/aistudio/messenger_5bbebd66.png"
+                      alt="Messenger thumbnail"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span>Messenger</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="client-shot-thumb"
+                    data-shot-target="client-1"
+                    data-shot-src="./assets/aistudio/Notification_ed0c4f28.png"
+                    data-shot-alt="Facebook Page Project — Group Notifications Center"
+                    data-shot-caption="Group Notifications Center"
+                  >
+                    <img
+                      src="./assets/aistudio/Notification_ed0c4f28.png"
+                      alt="Notifications thumbnail"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span>Notifications</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-content">
+                <p class="project-meta">Client #1 · Community Web Platform · Full-Stack</p>
+                <h3 class="project-title">Facebook Page Project</h3>
+                <ul class="project-list">
+                  <li>Community feed with media gallery posts, likes, comments, nested replies, and group shortcuts.</li>
+                  <li>Admin workspace with member approval workflows, role management, auto-emails, audit logs, and group branding controls.</li>
+                  <li>Integrated Messenger chat with member search, unread indicators, and Seller/Admin role badges.</li>
+                  <li>Real-time notification center tracking pending member registrations and post interactions.</li>
+                </ul>
+                <button
+                  type="button"
+                  class="project-action"
+                  data-modal-project="client-1"
+                >
+                  <span>View Full Screenshots</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </article>
+
             <!-- Project 1: AWS Cloud Infrastructure -->
             <article class="project-card glass-surface reveal" data-project-category="cloud">
               <div class="project-thumb thumb-cloud" aria-hidden="true">
@@ -1309,9 +1422,9 @@
       </div>
     </footer>
 
-    <!-- Architecture Inspection Modal -->
+    <!-- Architecture & Screenshot Inspection Modal -->
     <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-dialog glass-surface">
+      <div class="modal-dialog glass-surface" id="modal-dialog">
         <div class="modal-header">
           <div>
             <p class="modal-meta" id="modal-meta"></p>
@@ -1324,6 +1437,17 @@
             </svg>
           </button>
         </div>
+
+        <div class="modal-gallery" id="modal-gallery" hidden>
+          <div class="modal-gallery-frame">
+            <img id="modal-gallery-img" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="modal-gallery-bar">
+            <span class="modal-gallery-caption" id="modal-gallery-caption"></span>
+            <div class="modal-gallery-tabs" id="modal-gallery-tabs"></div>
+          </div>
+        </div>
+
         <p class="modal-summary" id="modal-summary"></p>
         <ul class="modal-list" id="modal-list"></ul>
         <div class="modal-actions">
