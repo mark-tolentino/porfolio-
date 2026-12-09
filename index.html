@@ -46,13 +46,54 @@
 
     <script>
       (function () {
+        function syncThemeUI(theme) {
+          var isLight = theme === 'light';
+          var btn = document.getElementById('theme-toggle');
+          var label = document.getElementById('theme-toggle-label');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (btn) {
+            btn.setAttribute('aria-pressed', String(isLight));
+            btn.setAttribute(
+              'aria-label',
+              isLight ? 'Switch to dark theme' : 'Switch to light theme'
+            );
+          }
+          if (label) {
+            label.textContent = isLight ? 'Dark' : 'Light';
+          }
+          if (meta) {
+            meta.setAttribute('content', isLight ? '#f8fafc' : '#060a14');
+          }
+        }
+
+        var initialTheme = 'dark';
         try {
           var saved = localStorage.getItem('mat-theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          if (saved === 'light' || saved === 'dark') {
+            initialTheme = saved;
+          }
+        } catch (e) {}
+
+        document.documentElement.setAttribute('data-theme', initialTheme);
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () {
+            syncThemeUI(initialTheme);
+          });
+        } else {
+          syncThemeUI(initialTheme);
         }
+
+        window.togglePortfolioTheme = function () {
+          var current =
+            document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          var next = current === 'light' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('mat-theme', next);
+          } catch (e) {}
+          syncThemeUI(next);
+        };
       })();
     </script>
     <link rel="stylesheet" href="./style.css">
@@ -90,6 +131,7 @@
             type="button"
             class="theme-toggle"
             id="theme-toggle"
+            onclick="window.togglePortfolioTheme && window.togglePortfolioTheme()"
             aria-label="Switch to light theme"
             aria-pressed="false"
             title="Toggle light or dark theme"

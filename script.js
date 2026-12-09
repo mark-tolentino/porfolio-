@@ -3,7 +3,7 @@
  * Pure Vanilla JavaScript (ES Module, zero external frameworks)
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   initThemeToggle();
   initMobileMenu();
   initActiveNavigation();
@@ -15,7 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModal();
   initCopyEmail();
   initContactForm();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 
 /* --------------------------------------------------------------------------
    0. Theme Switcher (Light / Dark)
@@ -48,16 +54,18 @@ function initThemeToggle() {
   }
   applyTheme(initialTheme);
 
-  toggleBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try {
-      localStorage.setItem('mat-theme', next);
-    } catch {
-      // Ignore storage errors in restricted contexts
-    }
-  });
+  if (!toggleBtn.hasAttribute('onclick')) {
+    toggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        localStorage.setItem('mat-theme', next);
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    });
+  }
 }
 
 /* --------------------------------------------------------------------------
