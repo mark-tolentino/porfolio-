@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initMobileMenu();
   initActiveNavigation();
   initScrollReveal();
@@ -15,6 +16,49 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initContactForm();
 });
+
+/* --------------------------------------------------------------------------
+   0. Theme Switcher (Light / Dark)
+   -------------------------------------------------------------------------- */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  const labelEl = document.getElementById('theme-toggle-label');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (!toggleBtn) return;
+
+  const applyTheme = (theme) => {
+    const isLight = theme === 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    toggleBtn.setAttribute('aria-pressed', String(isLight));
+    toggleBtn.setAttribute(
+      'aria-label',
+      isLight ? 'Switch to dark theme' : 'Switch to light theme'
+    );
+    if (labelEl) {
+      labelEl.textContent = isLight ? 'Dark' : 'Light';
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isLight ? '#f8fafc' : '#060a14');
+    }
+  };
+
+  let initialTheme = document.documentElement.getAttribute('data-theme');
+  if (initialTheme !== 'light' && initialTheme !== 'dark') {
+    initialTheme = 'dark';
+  }
+  applyTheme(initialTheme);
+
+  toggleBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try {
+      localStorage.setItem('mat-theme', next);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  });
+}
 
 /* --------------------------------------------------------------------------
    1. Mobile Hamburger Menu
