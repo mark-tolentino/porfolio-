@@ -5,8 +5,11 @@
 
 function initApp() {
   initThemeToggle();
-  initMobileMenu();
+  initDesignToggle();
+  initMobileMenu('mobile-menu-toggle', 'mobile-drawer', 768);
+  initMobileMenu('bento-mobile-toggle', 'bento-mobile-drawer', 1024);
   initActiveNavigation();
+  initBentoNavigation();
   initScrollReveal();
   initArchitectureInspector();
   initSkillFilters();
@@ -15,6 +18,7 @@ function initApp() {
   initProjectModal();
   initCopyEmail();
   initContactForm();
+  initToolsCarousel();
 }
 
 if (document.readyState === 'loading') {
@@ -27,22 +31,24 @@ if (document.readyState === 'loading') {
    0. Theme Switcher (Light / Dark)
    -------------------------------------------------------------------------- */
 function initThemeToggle() {
-  const toggleBtn = document.getElementById('theme-toggle');
-  const labelEl = document.getElementById('theme-toggle-label');
+  const toggleBtns = document.querySelectorAll('[data-theme-toggle]');
+  const labelEls = document.querySelectorAll('[data-theme-label]');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  if (!toggleBtn) return;
+  if (!toggleBtns.length) return;
 
   const applyTheme = (theme) => {
     const isLight = theme === 'light';
     document.documentElement.setAttribute('data-theme', theme);
-    toggleBtn.setAttribute('aria-pressed', String(isLight));
-    toggleBtn.setAttribute(
-      'aria-label',
-      isLight ? 'Switch to dark theme' : 'Switch to light theme'
-    );
-    if (labelEl) {
-      labelEl.textContent = isLight ? 'Dark' : 'Light';
-    }
+    toggleBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark theme' : 'Switch to light theme'
+      );
+    });
+    labelEls.forEach((el) => {
+      el.textContent = isLight ? 'Dark' : 'Light';
+    });
     if (themeColorMeta) {
       themeColorMeta.setAttribute('content', isLight ? '#f8fafc' : '#060a14');
     }
@@ -54,26 +60,74 @@ function initThemeToggle() {
   }
   applyTheme(initialTheme);
 
-  if (!toggleBtn.hasAttribute('onclick')) {
-    toggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'light' ? 'dark' : 'light';
-      applyTheme(next);
-      try {
-        localStorage.setItem('mat-theme', next);
-      } catch {
-        // Ignore storage errors in restricted contexts
-      }
+  toggleBtns.forEach((btn) => {
+    if (!btn.hasAttribute('onclick')) {
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try {
+          localStorage.setItem('mat-theme', next);
+        } catch {
+          // Ignore storage errors in restricted contexts
+        }
+      });
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   0b. Design Switcher (Classic / Bento)
+   -------------------------------------------------------------------------- */
+function initDesignToggle() {
+  const designBtns = document.querySelectorAll('[data-design-toggle]');
+  if (!designBtns.length) return;
+
+  const applyDesign = (design) => {
+    const isBento = design === 'bento';
+    document.documentElement.setAttribute('data-design', design);
+    designBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isBento));
+      btn.setAttribute(
+        'aria-label',
+        isBento ? 'Change design to classic layout' : 'Change design to bento layout'
+      );
+      btn.setAttribute(
+        'title',
+        isBento ? 'Switch back to Classic layout' : 'Switch to Bento layout'
+      );
     });
+  };
+
+  let initialDesign = document.documentElement.getAttribute('data-design');
+  if (initialDesign !== 'bento' && initialDesign !== 'classic') {
+    initialDesign = 'classic';
   }
+  applyDesign(initialDesign);
+
+  designBtns.forEach((btn) => {
+    if (!btn.hasAttribute('onclick')) {
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-design');
+        const next = current === 'bento' ? 'classic' : 'bento';
+        applyDesign(next);
+        try {
+          localStorage.setItem('mat-design', next);
+        } catch {
+          // Ignore storage errors in restricted contexts
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    }
+  });
 }
 
 /* --------------------------------------------------------------------------
    1. Mobile Hamburger Menu
    -------------------------------------------------------------------------- */
-function initMobileMenu() {
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const drawer = document.getElementById('mobile-drawer');
+function initMobileMenu(toggleId, drawerId, desktopBreakpoint) {
+  const toggleBtn = document.getElementById(toggleId);
+  const drawer = document.getElementById(drawerId);
   if (!toggleBtn || !drawer) return;
 
   const links = drawer.querySelectorAll('a');
@@ -101,18 +155,18 @@ function initMobileMenu() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) {
+    if (window.innerWidth >= desktopBreakpoint) {
       closeMenu();
     }
   });
 }
 
 /* --------------------------------------------------------------------------
-   2. Active Navigation Highlighting on Scroll
+   2. Active Navigation Highlighting on Scroll (Classic & Bento)
    -------------------------------------------------------------------------- */
 function initActiveNavigation() {
   const navLinks = document.querySelectorAll('.nav-link[data-nav]');
-  const sections = document.querySelectorAll('main section[id]');
+  const sections = document.querySelectorAll('#main-content section[id]');
   if (!navLinks.length || !sections.length) return;
 
   const setActive = (id) => {
@@ -133,6 +187,45 @@ function initActiveNavigation() {
       },
       {
         rootMargin: '-35% 0px -55% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+}
+
+function initBentoNavigation() {
+  const navLinks = document.querySelectorAll('.bento-nav-link[data-bento-nav]');
+  const sections = document.querySelectorAll('#bento-main section[id]');
+  if (!navLinks.length || !sections.length) return;
+
+  const setActive = (id) => {
+    navLinks.forEach((link) => {
+      const target = link.getAttribute('data-bento-nav');
+      link.classList.toggle('active', target === id);
+    });
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const target = link.getAttribute('data-bento-nav');
+      if (target) setActive(target);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (document.documentElement.getAttribute('data-design') !== 'bento') return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-25% 0px -60% 0px',
         threshold: 0,
       }
     );
@@ -223,55 +316,65 @@ function initArchitectureInspector() {
 }
 
 /* --------------------------------------------------------------------------
-   5. Skills Category Filter
+   5. Skills Category Filter (Scoped per Shell)
    -------------------------------------------------------------------------- */
 function initSkillFilters() {
-  const tabs = document.querySelectorAll('[data-skill-filter]');
-  const cards = document.querySelectorAll('.skill-card[data-category]');
-  if (!tabs.length || !cards.length) return;
+  const scopes = document.querySelectorAll('[data-skill-scope]');
+  if (!scopes.length) return;
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const filter = tab.getAttribute('data-skill-filter');
+  scopes.forEach((scope) => {
+    const tabs = scope.querySelectorAll('[data-skill-filter]');
+    const cards = scope.querySelectorAll('.skill-card[data-category]');
+    if (!tabs.length || !cards.length) return;
 
-      tabs.forEach((btn) => {
-        const isActive = btn === tab;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-      });
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-skill-filter');
 
-      cards.forEach((card) => {
-        const cat = card.getAttribute('data-category');
-        const show = filter === 'all' || cat === filter;
-        card.classList.toggle('is-hidden', !show);
+        tabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const show = filter === 'all' || cat === filter;
+          card.classList.toggle('is-hidden', !show);
+        });
       });
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   6. Project Domain Filter
+   6. Project Domain Filter (Scoped per Shell)
    -------------------------------------------------------------------------- */
 function initProjectFilters() {
-  const tabs = document.querySelectorAll('[data-project-filter]');
-  const cards = document.querySelectorAll('.project-card[data-project-category]');
-  if (!tabs.length || !cards.length) return;
+  const scopes = document.querySelectorAll('[data-project-scope]');
+  if (!scopes.length) return;
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const filter = tab.getAttribute('data-project-filter');
+  scopes.forEach((scope) => {
+    const tabs = scope.querySelectorAll('[data-project-filter]');
+    const cards = scope.querySelectorAll('.project-card[data-project-category]');
+    if (!tabs.length || !cards.length) return;
 
-      tabs.forEach((btn) => {
-        const isActive = btn === tab;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-      });
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-project-filter');
 
-      cards.forEach((card) => {
-        const rawCats = card.getAttribute('data-project-category') || '';
-        const categories = rawCats.split(/\s+/).filter(Boolean);
-        const show = filter === 'all' || (filter !== null && categories.includes(filter));
-        card.classList.toggle('is-hidden', !show);
+        tabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+
+        cards.forEach((card) => {
+          const rawCats = card.getAttribute('data-project-category') || '';
+          const categories = rawCats.split(/\s+/).filter(Boolean);
+          const show = filter === 'all' || (filter !== null && categories.includes(filter));
+          card.classList.toggle('is-hidden', !show);
+        });
       });
     });
   });
@@ -448,8 +551,10 @@ function initProjectModal() {
         dialog.classList.add('has-gallery');
         galleryEl.hidden = false;
 
-        // Match currently active thumbnail on the card if available
-        const activeImgEl = document.getElementById(`${key}-active-img`);
+        const isBento = document.documentElement.getAttribute('data-design') === 'bento';
+        const activeImgEl =
+          document.getElementById(isBento ? `bento-${key}-active-img` : `${key}-active-img`) ||
+          document.getElementById(`${key}-active-img`);
         const activeSrc = activeImgEl ? activeImgEl.getAttribute('src') : null;
         let initialIndex = data.screenshots.findIndex((s) => s.src === activeSrc);
         if (initialIndex < 0) initialIndex = 0;
@@ -474,6 +579,11 @@ function initProjectModal() {
         dialog.classList.remove('has-gallery');
         galleryEl.hidden = true;
       }
+    }
+
+    if (contactCta) {
+      const isBento = document.documentElement.getAttribute('data-design') === 'bento';
+      contactCta.setAttribute('href', isBento ? '#bento-contact' : '#contact');
     }
 
     modal.hidden = false;
@@ -522,23 +632,28 @@ function initProjectModal() {
    8. Copy Email Action
    -------------------------------------------------------------------------- */
 function initCopyEmail() {
-  const copyBtn = document.getElementById('copy-email-btn');
-  if (!copyBtn) return;
+  const copyBtns = document.querySelectorAll('[data-copy-email]');
+  if (!copyBtns.length) return;
 
-  copyBtn.addEventListener('click', async () => {
-    const email = copyBtn.getAttribute('data-email') || 'mark.07tolentino@gmail.com';
-    try {
-      await navigator.clipboard.writeText(email);
-      copyBtn.textContent = 'Copied';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy';
-      }, 2000);
-    } catch {
-      copyBtn.textContent = 'Use mailto';
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy';
-      }, 2000);
-    }
+  copyBtns.forEach((copyBtn) => {
+    copyBtn.addEventListener('click', async () => {
+      const email =
+        copyBtn.getAttribute('data-copy-email') ||
+        copyBtn.getAttribute('data-email') ||
+        'mark.07tolentino@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        copyBtn.textContent = 'Use mailto';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 2000);
+      }
+    });
   });
 }
 
@@ -546,41 +661,155 @@ function initCopyEmail() {
    9. Contact Form (Mailto Composer with Validation)
    -------------------------------------------------------------------------- */
 function initContactForm() {
-  const form = document.getElementById('contact-form');
-  const feedback = document.getElementById('form-feedback');
-  if (!form || !feedback) return;
+  const forms = document.querySelectorAll('[data-contact-form]');
+  if (!forms.length) return;
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
+  forms.forEach((form) => {
+    const feedback = form.querySelector('[data-form-feedback]');
+    if (!feedback) return;
 
-    const nameInput = document.getElementById('sender-name');
-    const emailInput = document.getElementById('sender-email');
-    const messageInput = document.getElementById('project-message');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
 
-    const name = nameInput ? nameInput.value.trim() : '';
-    const email = emailInput ? emailInput.value.trim() : '';
-    const message = messageInput ? messageInput.value.trim() : '';
+      const nameInput = form.querySelector('input[name="name"]');
+      const emailInput = form.querySelector('input[name="email"]');
+      const messageInput = form.querySelector('textarea[name="message"]');
 
-    if (!name || !email || !message) {
-      feedback.textContent = 'Please complete your name, email address, and project details.';
-      feedback.classList.add('error');
-      return;
-    }
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const message = messageInput ? messageInput.value.trim() : '';
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      feedback.textContent = 'Please enter a valid email address.';
-      feedback.classList.add('error');
-      return;
-    }
+      if (!name || !email || !message) {
+        feedback.textContent = 'Please complete your name, email address, and project details.';
+        feedback.classList.add('error');
+        return;
+      }
 
-    feedback.classList.remove('error');
-    const subject = encodeURIComponent(`Portfolio Inquiry — ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nReply Email: ${email}\n\nProject Details:\n${message}`
-    );
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        feedback.textContent = 'Please enter a valid email address.';
+        feedback.classList.add('error');
+        return;
+      }
 
-    feedback.textContent = 'Opening your email client with the prepared inquiry...';
-    window.location.href = `mailto:mark.07tolentino@gmail.com?subject=${subject}&body=${body}`;
+      feedback.classList.remove('error');
+      const subject = encodeURIComponent(`Portfolio Inquiry — ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nReply Email: ${email}\n\nProject Details:\n${message}`
+      );
+
+      feedback.textContent = 'Opening your email client with the prepared inquiry...';
+      window.location.href = `mailto:mark.07tolentino@gmail.com?subject=${subject}&body=${body}`;
+    });
   });
 }
+
+/* --------------------------------------------------------------------------
+   10. Bento Daily Stack Horizontal Sliding Carousel
+   -------------------------------------------------------------------------- */
+function initToolsCarousel() {
+  const carousel = document.querySelector('[data-tools-carousel]');
+  if (!carousel) return;
+
+  const viewport = carousel.querySelector('[data-carousel-viewport]');
+  const track = carousel.querySelector('[data-carousel-track]');
+  if (!viewport || !track) return;
+
+  const originalItems = Array.from(track.children);
+  const totalItems = originalItems.length;
+  if (!totalItems) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slideTransition = 'transform 620ms cubic-bezier(0.22, 1, 0.36, 1)';
+
+  if (track.dataset.cloned !== 'true') {
+    originalItems.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+    track.dataset.cloned = 'true';
+  }
+
+  let currentIndex = 0;
+  let isTransitioning = false;
+  let safetyTimer = null;
+
+  const getOffsetForIndex = (index) => {
+    const first = track.children[0];
+    const target = track.children[index];
+    if (!first || !target) return 0;
+    return target.offsetLeft - first.offsetLeft;
+  };
+
+  const applyTransform = (index, animate) => {
+    const offset = getOffsetForIndex(index);
+    track.style.transition = animate && !prefersReducedMotion ? slideTransition : 'none';
+    track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+    if (!animate || prefersReducedMotion) {
+      void track.offsetWidth;
+    }
+  };
+
+  const normalizeIndex = () => {
+    isTransitioning = false;
+    if (safetyTimer) {
+      window.clearTimeout(safetyTimer);
+      safetyTimer = null;
+    }
+    if (currentIndex >= totalItems) {
+      currentIndex = currentIndex % totalItems;
+      applyTransform(currentIndex, false);
+    }
+  };
+
+  track.addEventListener('transitionend', (event) => {
+    if (event.target === track && event.propertyName === 'transform') {
+      normalizeIndex();
+    }
+  });
+
+  const slideNext = (step = 1) => {
+    if (document.documentElement.getAttribute('data-design') !== 'bento') return;
+    if (isTransitioning) {
+      normalizeIndex();
+    }
+    currentIndex += step;
+    if (currentIndex >= totalItems * 2) {
+      currentIndex = currentIndex % totalItems;
+      applyTransform(currentIndex, false);
+      return;
+    }
+    if (!prefersReducedMotion) {
+      isTransitioning = true;
+      if (safetyTimer) window.clearTimeout(safetyTimer);
+      safetyTimer = window.setTimeout(normalizeIndex, 680);
+    }
+    applyTransform(currentIndex, true);
+  };
+
+  window.addEventListener('resize', () => {
+    applyTransform(currentIndex, false);
+  });
+
+  if ('MutationObserver' in window) {
+    const observer = new MutationObserver(() => {
+      if (document.documentElement.getAttribute('data-design') === 'bento') {
+        applyTransform(currentIndex, false);
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-design'],
+    });
+  }
+
+  if (!prefersReducedMotion) {
+    window.setInterval(() => {
+      if (!document.hidden) {
+        slideNext(1);
+      }
+    }, 1900);
+  }
+}
+

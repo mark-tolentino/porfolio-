@@ -48,140 +48,264 @@
       (function () {
         function syncThemeUI(theme) {
           var isLight = theme === 'light';
-          var btn = document.getElementById('theme-toggle');
-          var label = document.getElementById('theme-toggle-label');
+          var btns = document.querySelectorAll('[data-theme-toggle]');
+          var labels = document.querySelectorAll('[data-theme-label]');
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (btn) {
+          btns.forEach(function (btn) {
             btn.setAttribute('aria-pressed', String(isLight));
             btn.setAttribute(
               'aria-label',
               isLight ? 'Switch to dark theme' : 'Switch to light theme'
             );
-          }
-          if (label) {
+          });
+          labels.forEach(function (label) {
             label.textContent = isLight ? 'Dark' : 'Light';
-          }
+          });
           if (meta) {
             meta.setAttribute('content', isLight ? '#f8fafc' : '#060a14');
           }
         }
 
+        function syncDesignUI(design) {
+          var isBento = design === 'bento';
+          var btns = document.querySelectorAll('[data-design-toggle]');
+          btns.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(isBento));
+            btn.setAttribute(
+              'aria-label',
+              isBento ? 'Change design to classic layout' : 'Change design to bento layout'
+            );
+            btn.setAttribute(
+              'title',
+              isBento ? 'Switch back to Classic layout' : 'Switch to Bento layout'
+            );
+          });
+        }
+
         var initialTheme = 'dark';
+        var initialDesign = 'classic';
         try {
-          var saved = localStorage.getItem('mat-theme');
-          if (saved === 'light' || saved === 'dark') {
-            initialTheme = saved;
+          var savedTheme = localStorage.getItem('mat-theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            initialTheme = savedTheme;
+          }
+          var savedDesign = localStorage.getItem('mat-design');
+          if (savedDesign === 'bento' || savedDesign === 'classic') {
+            initialDesign = savedDesign;
           }
         } catch (e) {}
 
         document.documentElement.setAttribute('data-theme', initialTheme);
+        document.documentElement.setAttribute('data-design', initialDesign);
 
         if (document.readyState === 'loading') {
           document.addEventListener('DOMContentLoaded', function () {
             syncThemeUI(initialTheme);
+            syncDesignUI(initialDesign);
           });
         } else {
           syncThemeUI(initialTheme);
+          syncDesignUI(initialDesign);
+        }
+
+        var isSwitching = false;
+
+        function runSwitchTransition(labelText, onSwap) {
+          var reducedMotion =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var loader = document.getElementById('transition-loader');
+          var labelEl = document.getElementById('transition-loader-label');
+
+          if (reducedMotion || !loader) {
+            onSwap();
+            return;
+          }
+
+          if (isSwitching) return;
+          isSwitching = true;
+
+          if (labelEl) {
+            labelEl.textContent = labelText;
+          }
+
+          // Restart progress bar fill animation cleanly
+          loader.classList.remove('is-leaving');
+          loader.classList.remove('is-active');
+          void loader.offsetWidth;
+          loader.setAttribute('aria-hidden', 'false');
+          loader.classList.add('is-active');
+
+          window.setTimeout(function () {
+            onSwap();
+          }, 210);
+
+          window.setTimeout(function () {
+            loader.classList.add('is-leaving');
+          }, 480);
+
+          window.setTimeout(function () {
+            loader.classList.remove('is-active', 'is-leaving');
+            loader.setAttribute('aria-hidden', 'true');
+            isSwitching = false;
+          }, 720);
         }
 
         window.togglePortfolioTheme = function () {
           var current =
             document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
           var next = current === 'light' ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('mat-theme', next);
-          } catch (e) {}
-          syncThemeUI(next);
+          var label = next === 'light' ? 'Applying Light Theme' : 'Applying Dark Theme';
+
+          runSwitchTransition(label, function () {
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('mat-theme', next);
+            } catch (e) {}
+            syncThemeUI(next);
+          });
+        };
+
+        window.togglePortfolioDesign = function () {
+          var current =
+            document.documentElement.getAttribute('data-design') === 'bento' ? 'bento' : 'classic';
+          var next = current === 'bento' ? 'classic' : 'bento';
+          var label = next === 'bento' ? 'Switching to Bento Layout' : 'Switching to Classic Layout';
+
+          runSwitchTransition(label, function () {
+            document.documentElement.setAttribute('data-design', next);
+            try {
+              localStorage.setItem('mat-design', next);
+            } catch (e) {}
+            syncDesignUI(next);
+            ['mobile-drawer', 'bento-mobile-drawer'].forEach(function (drawerId) {
+              var drawer = document.getElementById(drawerId);
+              if (drawer) drawer.hidden = true;
+            });
+            ['mobile-menu-toggle', 'bento-mobile-toggle'].forEach(function (btnId) {
+              var btn = document.getElementById(btnId);
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          });
         };
       })();
     </script>
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="classic-shell" id="classic-shell">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Sticky Header: 3-Zone Top Bar Contract -->
-    <header class="site-header" id="site-header">
-      <div class="container header-inner">
-        <!-- Zone 1: Brand Logo -->
-        <a href="#hero" class="brand-wordmark" aria-label="Mark Angelo Tolentino — Home">
-          <img
-            src="./src/assets/images/mat_logo.png"
-            alt="MAT — Mark Angelo Tolentino"
-            class="brand-logo-img"
-            width="61"
-            height="36"
-            referrerpolicy="no-referrer"
-          />
-        </a>
+      <!-- Sticky Header: 3-Zone Top Bar Contract -->
+      <header class="site-header" id="site-header">
+        <div class="container header-inner">
+          <!-- Zone 1: Brand Logo -->
+          <a href="#hero" class="brand-wordmark" aria-label="Mark Angelo Tolentino — Home">
+            <span class="brand-logo-frame">
+              <img
+                src="./src/assets/images/mat_logo_dark_1797257827419.jpg"
+                alt="MAT — Mark Angelo Tolentino"
+                class="brand-logo-img logo-dark"
+                width="40"
+                height="40"
+                referrerpolicy="no-referrer"
+              />
+              <img
+                src="./src/assets/images/mat_logo_light_1797257827975.jpg"
+                alt="MAT — Mark Angelo Tolentino"
+                class="brand-logo-img logo-light"
+                width="40"
+                height="40"
+                referrerpolicy="no-referrer"
+              />
+            </span>
+          </a>
 
-        <!-- Zone 2: Concise single-line navigation links -->
-        <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
-          <a href="#about" class="nav-link" data-nav="about">About</a>
-          <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
-          <a href="#services" class="nav-link" data-nav="services">Services</a>
-          <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
-          <a href="#tech-stack" class="nav-link" data-nav="tech-stack">Tech Stack</a>
-        </nav>
+          <!-- Zone 2: Concise single-line navigation links -->
+          <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+            <a href="#about" class="nav-link" data-nav="about">About</a>
+            <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+            <a href="#services" class="nav-link" data-nav="services">Services</a>
+            <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+            <a href="#tech-stack" class="nav-link" data-nav="tech-stack">Tech Stack</a>
+          </nav>
 
-        <!-- Zone 3: Theme Toggle + Primary Action + Mobile Menu Trigger -->
-        <div class="header-actions">
-          <button
-            type="button"
-            class="theme-toggle"
-            id="theme-toggle"
-            onclick="window.togglePortfolioTheme && window.togglePortfolioTheme()"
-            aria-label="Switch to light theme"
-            aria-pressed="false"
-            title="Toggle light or dark theme"
-          >
-            <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2" />
-              <path d="M12 20v2" />
-              <path d="m4.93 4.93 1.41 1.41" />
-              <path d="m17.66 17.66 1.41 1.41" />
-              <path d="M2 12h2" />
-              <path d="M20 12h2" />
-              <path d="m6.34 17.66-1.41 1.41" />
-              <path d="m19.07 4.93-1.41 1.41" />
-            </svg>
-            <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
-            <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
-          </button>
-          <a href="#contact" class="btn btn-primary btn-sm header-cta">Contact Me</a>
-          <button
-            type="button"
-            class="mobile-menu-toggle"
-            id="mobile-menu-toggle"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-          >
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </button>
+          <!-- Zone 3: Change Design + Theme Toggle + Primary Action + Mobile Menu Trigger -->
+          <div class="header-actions">
+            <button
+              type="button"
+              class="design-toggle"
+              id="design-toggle"
+              data-design-toggle
+              onclick="window.togglePortfolioDesign && window.togglePortfolioDesign()"
+              aria-label="Change design to bento layout"
+              aria-pressed="false"
+              title="Switch to Bento layout"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="theme-toggle"
+              id="theme-toggle"
+              data-theme-toggle
+              onclick="window.togglePortfolioTheme && window.togglePortfolioTheme()"
+              aria-label="Switch to light theme"
+              aria-pressed="false"
+              title="Toggle light or dark theme"
+            >
+              <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <span class="theme-toggle-label" id="theme-toggle-label" data-theme-label>Light</span>
+            </button>
+            <a href="#contact" class="btn btn-primary btn-sm header-cta">Contact Me</a>
+            <button
+              type="button"
+              class="mobile-menu-toggle"
+              id="mobile-menu-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Mobile Navigation Drawer -->
-      <div class="mobile-drawer" id="mobile-drawer" hidden>
-        <nav class="mobile-nav" aria-label="Mobile Navigation">
-          <a href="#about" class="mobile-nav-link">About</a>
-          <a href="#skills" class="mobile-nav-link">Skills</a>
-          <a href="#services" class="mobile-nav-link">Services</a>
-          <a href="#projects" class="mobile-nav-link">Projects</a>
-          <a href="#tech-stack" class="mobile-nav-link">Tech Stack</a>
-          <a href="#contact" class="btn btn-primary mobile-nav-cta">Contact Me</a>
-        </nav>
-      </div>
-    </header>
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobile-drawer" hidden>
+          <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#services" class="mobile-nav-link">Services</a>
+            <a href="#projects" class="mobile-nav-link">Projects</a>
+            <a href="#tech-stack" class="mobile-nav-link">Tech Stack</a>
+            <a href="#contact" class="btn btn-primary mobile-nav-cta">Contact Me</a>
+          </nav>
+        </div>
+      </header>
 
-    <main id="main-content">
+      <main id="main-content">
       <!-- Hero Section -->
       <section class="hero-section" id="hero">
         <div class="ambient-glow ambient-glow-blue" aria-hidden="true"></div>
@@ -455,7 +579,7 @@
       </section>
 
       <!-- Skills Section -->
-      <section class="section" id="skills">
+      <section class="section" id="skills" data-skill-scope>
         <div class="container">
           <div class="section-header section-header-row reveal">
             <div>
@@ -910,7 +1034,7 @@
       </section>
 
       <!-- Project Showcase Section -->
-      <section class="section" id="projects">
+      <section class="section" id="projects" data-project-scope>
         <div class="container">
           <div class="section-header section-header-row reveal">
             <div>
@@ -1388,6 +1512,7 @@
                       class="copy-btn"
                       id="copy-email-btn"
                       data-email="mark.07tolentino@gmail.com"
+                      data-copy-email="mark.07tolentino@gmail.com"
                       aria-label="Copy email address"
                     >
                       Copy
@@ -1421,7 +1546,7 @@
               </div>
             </div>
 
-            <form class="contact-form glass-surface reveal" id="contact-form" novalidate>
+            <form class="contact-form glass-surface reveal" id="contact-form" data-contact-form novalidate>
               <h3 class="form-title">Start a Conversation</h3>
 
               <div class="form-group">
@@ -1461,7 +1586,7 @@
 
               <div class="form-footer">
                 <button type="submit" class="btn btn-primary btn-full">Compose Email Inquiry</button>
-                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                <p class="form-feedback" id="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
               </div>
             </form>
           </div>
@@ -1497,7 +1622,1009 @@
           </a>
         </nav>
       </div>
-    </footer>
+      </footer>
+    </div>
+
+    <!-- Alternate Design Shell: Bento Sidebar Layout -->
+    <div class="bento-shell" id="bento-shell">
+      <a class="skip-link" href="#bento-main">Skip to main content</a>
+
+      <!-- Mobile Header for Bento Design (< 1024px) -->
+      <header class="bento-mobile-header">
+        <a href="#bento-home" class="bento-mobile-brand" aria-label="Mark Angelo Tolentino — Home">
+          <span class="bento-avatar-mini">
+            <img
+              src="./src/assets/images/mat_logo_dark_1797257827419.jpg"
+              alt="MAT"
+              class="logo-dark"
+              width="38"
+              height="38"
+              referrerpolicy="no-referrer"
+            />
+            <img
+              src="./src/assets/images/mat_logo_light_1797257827975.jpg"
+              alt="MAT"
+              class="logo-light"
+              width="38"
+              height="38"
+              referrerpolicy="no-referrer"
+            />
+          </span>
+          <span class="bento-mobile-name">Mark Angelo Tolentino</span>
+        </a>
+        <div class="bento-mobile-actions">
+          <button
+            type="button"
+            class="design-toggle bento-action-btn"
+            data-design-toggle
+            onclick="window.togglePortfolioDesign && window.togglePortfolioDesign()"
+            aria-label="Change design to classic layout"
+            aria-pressed="true"
+            title="Switch back to Classic layout"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1" />
+              <rect width="7" height="5" x="14" y="3" rx="1" />
+              <rect width="7" height="9" x="14" y="12" rx="1" />
+              <rect width="7" height="5" x="3" y="16" rx="1" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="theme-toggle bento-action-btn"
+            data-theme-toggle
+            onclick="window.togglePortfolioTheme && window.togglePortfolioTheme()"
+            aria-label="Switch theme"
+            aria-pressed="false"
+          >
+            <svg class="theme-icon theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="theme-icon theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span class="theme-toggle-label" data-theme-label>Light</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="bento-mobile-toggle"
+            aria-label="Toggle bento navigation menu"
+            aria-expanded="false"
+            aria-controls="bento-mobile-drawer"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+        <div class="mobile-drawer" id="bento-mobile-drawer" hidden>
+          <nav class="mobile-nav" aria-label="Bento Mobile Navigation">
+            <a href="#bento-home" class="mobile-nav-link">Home</a>
+            <a href="#bento-projects" class="mobile-nav-link">Projects</a>
+            <a href="#bento-services" class="mobile-nav-link">Services</a>
+            <a href="#bento-skills" class="mobile-nav-link">Skills</a>
+            <a href="#bento-about" class="mobile-nav-link">About</a>
+            <a href="#bento-contact" class="btn btn-primary mobile-nav-cta">Get in touch</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="bento-layout">
+        <!-- Fixed Left Sidebar -->
+        <aside class="bento-sidebar" aria-label="Profile and Section Navigation">
+          <div class="bento-sidebar-top">
+            <div class="bento-profile-card">
+              <div class="bento-avatar-ring">
+                <img
+                  src="./src/assets/images/mat_logo_dark_1797257827419.jpg"
+                  alt="MAT — Mark Angelo Tolentino"
+                  class="logo-dark"
+                  width="96"
+                  height="96"
+                  referrerpolicy="no-referrer"
+                />
+                <img
+                  src="./src/assets/images/mat_logo_light_1797257827975.jpg"
+                  alt="MAT — Mark Angelo Tolentino"
+                  class="logo-light"
+                  width="96"
+                  height="96"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <h2 class="bento-profile-name">Mark Angelo Tolentino</h2>
+              <p class="bento-profile-handle">@mark-tolentino</p>
+              <p class="bento-profile-role">AWS Cloud · DevOps · Web · AI</p>
+
+              <div class="bento-social-row" aria-label="Quick Links">
+                <a
+                  href="mailto:mark.07tolentino@gmail.com"
+                  class="bento-social-btn"
+                  aria-label="Email Mark Angelo Tolentino"
+                  title="Email"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.onlinejobs.ph/jobseekers/info/5569220"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bento-social-btn"
+                  aria-label="OnlineJobs.ph Profile"
+                  title="OnlineJobs.ph"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/mark-tolentino"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bento-social-btn"
+                  aria-label="GitHub Profile"
+                  title="GitHub"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="bento-social-btn"
+                  data-theme-toggle
+                  onclick="window.togglePortfolioTheme && window.togglePortfolioTheme()"
+                  aria-label="Toggle light or dark theme"
+                  title="Toggle Theme"
+                >
+                  <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                  </svg>
+                  <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <nav class="bento-sidebar-nav" aria-label="Bento Sections">
+              <a href="#bento-home" class="bento-nav-link active" data-bento-nav="bento-home">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                <span>Home</span>
+              </a>
+              <a href="#bento-projects" class="bento-nav-link" data-bento-nav="bento-projects">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                </svg>
+                <span>Projects</span>
+              </a>
+              <a href="#bento-services" class="bento-nav-link" data-bento-nav="bento-services">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                </svg>
+                <span>Services</span>
+              </a>
+              <a href="#bento-skills" class="bento-nav-link" data-bento-nav="bento-skills">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>Skills</span>
+              </a>
+              <a href="#bento-about" class="bento-nav-link" data-bento-nav="bento-about">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>About</span>
+              </a>
+              <a href="#bento-contact" class="bento-nav-link" data-bento-nav="bento-contact">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>Contact</span>
+              </a>
+            </nav>
+          </div>
+
+          <div class="bento-sidebar-footer">
+            <span class="bento-footer-badge" aria-hidden="true">MAT</span>
+            <p>&copy; 2026 Mark Angelo Tolentino.<br />All Rights Reserved.</p>
+          </div>
+        </aside>
+
+        <!-- Main Bento Workspace -->
+        <main class="bento-main" id="bento-main">
+          <!-- Subtle Topographic Contour Decoration -->
+          <svg class="bento-contour-bg" viewBox="0 0 900 320" fill="none" aria-hidden="true">
+            <path d="M460 -20 C540 120, 690 70, 760 220 C800 300, 860 310, 920 270" stroke="currentColor" stroke-width="1.2" />
+            <path d="M510 -30 C600 110, 720 40, 810 180 C860 260, 900 250, 940 220" stroke="currentColor" stroke-width="1.2" />
+            <path d="M350 -10 C420 140, 520 170, 560 330" stroke="currentColor" stroke-width="1" />
+          </svg>
+
+          <!-- Bento Home / Overview Section -->
+          <section class="bento-home" id="bento-home">
+            <div class="bento-hero-row">
+              <div class="bento-hero-copy">
+                <h1 class="bento-headline">Build it once. Scale it everywhere.</h1>
+                <p class="bento-subhead">
+                  AWS Cloud Infrastructure, Linux servers, full-stack web applications, and AI-powered workflow automation built for operational reliability.
+                </p>
+              </div>
+
+              <div class="bento-topbar-controls">
+                <button
+                  type="button"
+                  class="bento-control-btn"
+                  data-design-toggle
+                  onclick="window.togglePortfolioDesign && window.togglePortfolioDesign()"
+                  aria-label="Change design to classic layout"
+                  aria-pressed="true"
+                  title="Switch back to Classic layout"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="7" height="9" x="3" y="3" rx="1" />
+                    <rect width="7" height="5" x="14" y="3" rx="1" />
+                    <rect width="7" height="9" x="14" y="12" rx="1" />
+                    <rect width="7" height="5" x="3" y="16" rx="1" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="bento-control-btn"
+                  data-theme-toggle
+                  onclick="window.togglePortfolioTheme && window.togglePortfolioTheme()"
+                  aria-label="Switch theme"
+                  aria-pressed="false"
+                  title="Toggle light or dark theme"
+                >
+                  <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                  </svg>
+                  <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                  <span class="theme-toggle-label" data-theme-label>Light</span>
+                </button>
+
+                <a href="#bento-contact" class="bento-cta-btn">
+                  <span>Get in touch</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Daily Stack / Tools I Work With Horizontal Carousel -->
+            <div class="bento-tools-strip" aria-label="Core Tech Stack Carousel">
+              <div class="bento-tools-heading">
+                <span class="bento-tools-kicker">DAILY STACK</span>
+                <strong class="bento-tools-title">Tools I work with</strong>
+              </div>
+
+              <div class="bento-tools-carousel" data-tools-carousel>
+                <div class="bento-tools-viewport" data-carousel-viewport aria-label="Tech stack carousel">
+                  <div class="bento-tools-track" data-carousel-track>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M9 30c4.5 3.3 10.7 5 16.5 5 5.3 0 10.6-1.4 14.8-4.1.6-.4.1-1-.5-.8-4.8 1.9-9.8 2.8-14.5 2.8-5.1 0-10.8-1.2-15.6-3.7-.7-.4-1.3.3-.7.8z" fill="#FF9900"/>
+                        <path d="M14.5 22l-2.2-6.8h-2l2.6 8.2h2.2l1.6-5.2 1.6 5.2h2.2l2.6-8.2h-2l-2.2 6.8-1.6-5.2h-1.2l-1.6 5.2zm14.3-2.6c0-1.6-1.2-2.6-3.1-2.6-1.4 0-2.6.5-3.4 1.2l.9 1.4c.6-.5 1.4-.9 2.2-.9.9 0 1.4.4 1.4 1.1v.3c-.6-.2-1.3-.3-2-.3-1.9 0-3.2.9-3.2 2.4 0 1.4 1.1 2.3 2.7 2.3 1.1 0 1.9-.4 2.5-1.1v.9h2v-4.7zm-2 2.6c-.4.5-1.1.8-1.8.8-.8 0-1.3-.4-1.3-1 0-.7.6-1.1 1.6-1.1.5 0 1 .1 1.5.2v1.1z" fill="currentColor"/>
+                      </svg>
+                      <span>AWS</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <circle cx="24" cy="24" r="11" stroke="#E95420" stroke-width="4.5" stroke-dasharray="18 5"/>
+                        <circle cx="35.5" cy="14.5" r="3.4" fill="#E95420"/>
+                        <circle cx="11.5" cy="24" r="3.4" fill="#E95420"/>
+                        <circle cx="35.5" cy="33.5" r="3.4" fill="#E95420"/>
+                      </svg>
+                      <span>Ubuntu</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M35.4 24.4c-.3-4.6-4.1-8.2-8.8-8.2-3.7 0-6.9 2.3-8.2 5.6-.8-.5-1.8-.8-2.8-.8-2.9 0-5.2 2.3-5.2 5.2 0 .3 0 .6.1.9-2.2.4-3.9 2.3-3.9 4.6 0 2.6 2.1 4.7 4.7 4.7h23.5c3.1 0 5.6-2.5 5.6-5.6 0-3-2.3-5.4-5-6.4z" fill="#F38020"/>
+                      </svg>
+                      <span>Cloudflare</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M34.5 9.5C27 11.5 18 19.5 14 31c-.8 2.3-1.4 4.8-1.8 7.5 1.8-2.4 3.8-4.5 6-6.2 3.7-2.8 8.3-4.5 11.5-8.2 3.1-3.6 4.7-9.1 4.8-14.6z" fill="#D22128"/>
+                      </svg>
+                      <span>Apache</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M10 14l7-4 7 4v14l7-4v-6l7-4 6 3.5v8l-13 7.5v8l-14-8V18l-7-4z" stroke="#FF2D20" stroke-width="2.6" stroke-linejoin="round"/>
+                      </svg>
+                      <span>Laravel</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <ellipse cx="24" cy="24" rx="19" ry="11" fill="#777BB4" fill-opacity="0.22" stroke="#777BB4" stroke-width="2.5"/>
+                      </svg>
+                      <span>PHP</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M7 11h7l10 17.5L34 11h7L24 40 7 11z" fill="#41B883"/>
+                        <path d="M14 11h6l4 7 4-7h6L24 28.5 14 11z" fill="#35495E"/>
+                      </svg>
+                      <span>Vue.js</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <circle cx="24" cy="24" r="3.4" fill="#0284C7"/>
+                        <ellipse cx="24" cy="24" rx="17" ry="6.5" stroke="#0284C7" stroke-width="2.2"/>
+                        <ellipse cx="24" cy="24" rx="17" ry="6.5" stroke="#0284C7" stroke-width="2.2" transform="rotate(60 24 24)"/>
+                        <ellipse cx="24" cy="24" rx="17" ry="6.5" stroke="#0284C7" stroke-width="2.2" transform="rotate(-60 24 24)"/>
+                      </svg>
+                      <span>React.js</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <rect x="8" y="8" width="32" height="32" rx="6" fill="#F7DF1E"/>
+                        <text x="27" y="34" text-anchor="middle" fill="#0F172A" font-family="Poppins, sans-serif" font-weight="700" font-size="14">JS</text>
+                      </svg>
+                      <span>JavaScript</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <ellipse cx="24" cy="14" rx="13" ry="5" stroke="#00758F" stroke-width="2.5" fill="#00758F" fill-opacity="0.2"/>
+                        <path d="M11 14v20c0 2.8 5.8 5 13 5s13-2.2 13-5V14" stroke="#00758F" stroke-width="2.5"/>
+                      </svg>
+                      <span>MySQL</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="24" r="4" stroke="#EA4B71" stroke-width="2.5"/>
+                        <circle cx="24" cy="15" r="4" stroke="#EA4B71" stroke-width="2.5"/>
+                        <circle cx="24" cy="33" r="4" stroke="#EA4B71" stroke-width="2.5"/>
+                        <circle cx="37" cy="24" r="4" stroke="#EA4B71" stroke-width="2.5"/>
+                        <path d="M14.5 21.8l6-4.5M14.5 26.2l6 4.5M27.5 17.3l6 4.5M27.5 30.7l6-4.5" stroke="#EA4B71" stroke-width="2.4" stroke-linecap="round"/>
+                      </svg>
+                      <span>n8n</span>
+                    </span>
+                    <span class="bento-tool-item">
+                      <svg viewBox="0 0 48 48" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M24 9.5a5.5 5.5 0 0 1 9.5 3.8v11.4M36.5 16.8a5.5 5.5 0 0 1 1.5 10.1l-9.9 5.7M36.5 31.2a5.5 5.5 0 0 1-9.5 3.8l-9.9-5.7M24 38.5a5.5 5.5 0 0 1-9.5-3.8V23.3M11.5 31.2A5.5 5.5 0 0 1 10 21.1l9.9-5.7M11.5 16.8A5.5 5.5 0 0 1 21 13l9.9 5.7" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span>OpenAI</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soft Tinted Blue Bento Grid Tray -->
+            <div class="bento-tray">
+              <!-- Card 1 (Wide): Projects + Featured Client #1 Preview -->
+              <article class="bento-card bento-card-projects">
+                <div class="bento-projects-split">
+                  <div class="bento-card-copy">
+                    <div class="bento-card-head">
+                      <span class="bento-orange-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                        </svg>
+                      </span>
+                      <h3>PROJECTS</h3>
+                    </div>
+                    <p class="bento-card-desc">
+                      Client platforms, AWS architectures, and automation systems built to solve real operational bottlenecks.
+                    </p>
+                    <div class="bento-card-links">
+                      <button type="button" class="bento-inline-action" data-modal-project="client-1">
+                        <span>Client #1: Facebook Page Project</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                      <a href="#bento-projects" class="bento-inline-link">Browse all 5 builds</a>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="bento-browser-preview"
+                    data-modal-project="client-1"
+                    aria-label="Inspect Client #1 Facebook Page Project screenshots"
+                  >
+                    <div class="bento-browser-bar" aria-hidden="true">
+                      <span class="bento-dots"><i></i><i></i><i></i></span>
+                      <span class="bento-browser-url">Client #1 · Community Platform</span>
+                    </div>
+                    <div class="bento-browser-media">
+                      <img
+                        src="./assets/aistudio/Landing_page_5346c548.png"
+                        alt="Client #1 Facebook Page Project feed preview"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 2: About -->
+              <article class="bento-card bento-card-about">
+                <div class="bento-card-head">
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <h3>ABOUT</h3>
+                </div>
+                <p class="bento-card-desc">Who I am and how I work across cloud, code, and automation.</p>
+                <div class="bento-about-art" aria-hidden="true">
+                  <svg viewBox="0 0 220 130" width="100%" height="120" fill="none">
+                    <rect x="24" y="18" width="96" height="92" rx="14" fill="var(--bento-art-card)" stroke="var(--border-subtle)" />
+                    <rect x="38" y="34" width="44" height="7" rx="3.5" fill="var(--bento-orange)" opacity="0.85" />
+                    <rect x="38" y="49" width="68" height="6" rx="3" fill="var(--border-strong)" />
+                    <rect x="38" y="62" width="56" height="6" rx="3" fill="var(--border-strong)" />
+                    <rect x="38" y="80" width="68" height="16" rx="6" fill="var(--bento-tray-accent)" />
+                    <circle cx="164" cy="48" r="18" fill="#1e293b" />
+                    <circle cx="164" cy="50" r="13" fill="#fed7aa" />
+                    <path d="M151 44c2-8 24-9 26 2-4-5-20-6-26-2z" fill="#0f172a" />
+                    <path d="M140 106c0-18 11-28 24-28s24 10 24 28" fill="#2563eb" />
+                    <rect x="116" y="84" width="48" height="28" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                    <circle cx="140" cy="98" r="3" fill="#38bdf8" />
+                  </svg>
+                </div>
+                <a href="#bento-about" class="bento-inline-link bento-card-footer-link">Read full bio →</a>
+              </article>
+
+              <!-- Card 3: AI Automation -->
+              <article class="bento-card bento-card-ai">
+                <div class="bento-card-head">
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 8V4H8" />
+                      <rect width="16" height="12" x="4" y="8" rx="2" />
+                      <path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" />
+                    </svg>
+                  </span>
+                  <h3>AI AUTOMATION</h3>
+                </div>
+                <p class="bento-card-desc">Workflows, webhooks, and AI integrations I build and maintain.</p>
+                <div class="bento-mini-tiles">
+                  <button type="button" class="bento-mini-tile" data-modal-project="ai">
+                    <span class="bento-tile-dot"></span>
+                    <span>n8n Workflows</span>
+                  </button>
+                  <button type="button" class="bento-mini-tile" data-modal-project="ai">
+                    <span class="bento-tile-dot"></span>
+                    <span>OpenAI API</span>
+                  </button>
+                  <button type="button" class="bento-mini-tile" data-modal-project="ai">
+                    <span class="bento-tile-dot"></span>
+                    <span>Webhooks</span>
+                  </button>
+                  <button type="button" class="bento-mini-tile" data-modal-project="ai">
+                    <span class="bento-tile-dot"></span>
+                    <span>Google Sheets</span>
+                  </button>
+                  <button type="button" class="bento-mini-tile" data-modal-project="ai">
+                    <span class="bento-tile-dot"></span>
+                    <span>Telegram Alerts</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 4: Cloud & DevOps Stack -->
+              <article class="bento-card bento-card-cloud">
+                <div class="bento-card-head">
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <h3>CLOUD &amp; DEVOPS</h3>
+                </div>
+                <p class="bento-card-desc">AWS Infrastructure &amp; Ubuntu Linux Administration.</p>
+                <div class="bento-emblem-box">
+                  <div class="bento-emblem-circle" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                    </svg>
+                  </div>
+                  <p class="bento-emblem-sub">EC2 · RDS · ELB · ECS · WAF · S3</p>
+                  <button type="button" class="bento-emblem-btn" data-modal-project="cloud">
+                    Inspect Cloud Stack
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 5: Services (Numbered List) -->
+              <article class="bento-card bento-card-services">
+                <div class="bento-card-head">
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                    </svg>
+                  </span>
+                  <h3>SERVICES</h3>
+                </div>
+                <p class="bento-card-desc">Core engineering disciplines I deliver for clients.</p>
+                <ol class="bento-service-list">
+                  <li>
+                    <a href="#bento-services" class="bento-service-row">
+                      <span class="bento-service-label">AWS Cloud Infrastructure</span>
+                      <span class="bento-service-num">01</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#bento-services" class="bento-service-row">
+                      <span class="bento-service-label">DevOps &amp; Server Management</span>
+                      <span class="bento-service-num">02</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#bento-services" class="bento-service-row">
+                      <span class="bento-service-label">Web Development</span>
+                      <span class="bento-service-num">03</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#bento-services" class="bento-service-row">
+                      <span class="bento-service-label">AI &amp; Workflow Automation</span>
+                      <span class="bento-service-num">04</span>
+                    </a>
+                  </li>
+                </ol>
+              </article>
+
+              <!-- Card 6: Client & Solutions -->
+              <article class="bento-card bento-card-clients">
+                <div class="bento-card-head">
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </span>
+                  <h3>CLIENT &amp; SOLUTIONS</h3>
+                </div>
+                <p class="bento-card-desc">Featured client delivery and production engineering areas.</p>
+                <div class="bento-client-list">
+                  <button type="button" class="bento-client-item" data-modal-project="client-1">
+                    <strong>Client #1 — Facebook Page Project</strong>
+                    <span>Community Feed · Admin Tools · Messenger</span>
+                  </button>
+                  <button type="button" class="bento-client-item" data-modal-project="web">
+                    <strong>Web Application Development</strong>
+                    <span>Laravel · Vue.js · React.js · MySQL</span>
+                  </button>
+                  <button type="button" class="bento-client-item" data-modal-project="server">
+                    <strong>Server Administration</strong>
+                    <span>Ubuntu · Apache · SSL · DNS</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Bento Full Projects Section -->
+          <section class="bento-section" id="bento-projects" data-project-scope>
+            <div class="bento-section-head">
+              <div>
+                <p class="bento-kicker">Selected Work &amp; Architectures</p>
+                <h2 class="bento-section-title">Project Showcase</h2>
+              </div>
+              <div class="filter-bar" role="tablist" aria-label="Filter bento projects by domain">
+                <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-project-filter="all">All</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="client">Client Work</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="cloud">Cloud</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="web">Web Apps</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="server">Servers</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="ai">AI Automation</button>
+              </div>
+            </div>
+
+            <div class="projects-grid">
+              <article class="project-card project-card-featured bento-surface" data-project-category="client web">
+                <div class="client-media-stage">
+                  <button
+                    type="button"
+                    class="client-main-shot"
+                    data-modal-project="client-1"
+                    aria-label="Open full-screen gallery for Facebook Page Project"
+                  >
+                    <img
+                      id="bento-client-1-active-img"
+                      src="./assets/aistudio/Landing_page_5346c548.png"
+                      alt="Facebook Page Project — Community Feed and Group Landing Page"
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                    <span class="client-shot-caption" id="bento-client-1-active-caption">Community Feed &amp; Group Landing Page</span>
+                  </button>
+
+                  <div class="client-shot-thumbs" role="group" aria-label="Facebook Page Project screenshots">
+                    <button
+                      type="button"
+                      class="client-shot-thumb active"
+                      data-shot-target="bento-client-1"
+                      data-shot-src="./assets/aistudio/Landing_page_5346c548.png"
+                      data-shot-alt="Facebook Page Project — Community Feed and Group Landing Page"
+                      data-shot-caption="Community Feed &amp; Group Landing Page"
+                    >
+                      <img src="./assets/aistudio/Landing_page_5346c548.png" alt="Community Feed thumbnail" loading="lazy" referrerpolicy="no-referrer" />
+                      <span>Feed</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="client-shot-thumb"
+                      data-shot-target="bento-client-1"
+                      data-shot-src="./assets/aistudio/admin_tools_b579fc26.png"
+                      data-shot-alt="Facebook Page Project — Admin Controls and Group Settings"
+                      data-shot-caption="Admin Workspace &amp; Group Settings"
+                    >
+                      <img src="./assets/aistudio/admin_tools_b579fc26.png" alt="Admin Tools thumbnail" loading="lazy" referrerpolicy="no-referrer" />
+                      <span>Admin Tools</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="client-shot-thumb"
+                      data-shot-target="bento-client-1"
+                      data-shot-src="./assets/aistudio/messenger_5bbebd66.png"
+                      data-shot-alt="Facebook Page Project — Integrated Group Messenger Chat"
+                      data-shot-caption="Real-Time Group Messenger"
+                    >
+                      <img src="./assets/aistudio/messenger_5bbebd66.png" alt="Messenger thumbnail" loading="lazy" referrerpolicy="no-referrer" />
+                      <span>Messenger</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="client-shot-thumb"
+                      data-shot-target="bento-client-1"
+                      data-shot-src="./assets/aistudio/Notification_ed0c4f28.png"
+                      data-shot-alt="Facebook Page Project — Group Notifications Center"
+                      data-shot-caption="Group Notifications Center"
+                    >
+                      <img src="./assets/aistudio/Notification_ed0c4f28.png" alt="Notifications thumbnail" loading="lazy" referrerpolicy="no-referrer" />
+                      <span>Notifications</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="project-content">
+                  <p class="project-meta">Client #1 · Community Web Platform · Full-Stack</p>
+                  <h3 class="project-title">Facebook Page Project</h3>
+                  <ul class="project-list">
+                    <li>Community feed with media gallery posts, likes, comments, nested replies, and group shortcuts.</li>
+                    <li>Admin workspace with member approval workflows, role management, auto-emails, audit logs, and group branding controls.</li>
+                    <li>Integrated Messenger chat with member search, unread indicators, and Seller/Admin role badges.</li>
+                    <li>Real-time notification center tracking pending member registrations and post interactions.</li>
+                  </ul>
+                  <button type="button" class="project-action" data-modal-project="client-1">
+                    <span>View Full Screenshots</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="project-card bento-surface" data-project-category="cloud">
+                <div class="project-content">
+                  <p class="project-meta">AWS Cloud · Security · High Availability</p>
+                  <h3 class="project-title">AWS Cloud Infrastructure</h3>
+                  <ul class="project-list">
+                    <li>Cloud server deployment and management across Amazon EC2 and ECS.</li>
+                    <li>Managed relational database infrastructure using Amazon RDS.</li>
+                    <li>Cloud security using AWS WAF and Cloudflare DNS, CDN &amp; Security.</li>
+                    <li>Load balancing and scalable application hosting.</li>
+                  </ul>
+                  <button type="button" class="project-action" data-modal-project="cloud">
+                    <span>Inspect Architecture</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="project-card bento-surface" data-project-category="web">
+                <div class="project-content">
+                  <p class="project-meta">Laravel · Vue.js · React.js · MySQL</p>
+                  <h3 class="project-title">Web Application Development</h3>
+                  <ul class="project-list">
+                    <li>Laravel REST API development and MySQL schema design.</li>
+                    <li>Vue.js and React.js frontend applications.</li>
+                    <li>Database-driven business applications.</li>
+                    <li>Full-stack deployment and post-launch maintenance.</li>
+                  </ul>
+                  <button type="button" class="project-action" data-modal-project="web">
+                    <span>Inspect Architecture</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="project-card bento-surface" data-project-category="server">
+                <div class="project-content">
+                  <p class="project-meta">Ubuntu Linux · Apache · DNS · SSL</p>
+                  <h3 class="project-title">Server Administration</h3>
+                  <ul class="project-list">
+                    <li>Ubuntu server configuration and hardening.</li>
+                    <li>Apache virtual host setup for multi-app hosting.</li>
+                    <li>SSL certificate and Cloudflare DNS management.</li>
+                    <li>Production deployment and server troubleshooting.</li>
+                  </ul>
+                  <button type="button" class="project-action" data-modal-project="server">
+                    <span>Inspect Architecture</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="project-card bento-surface" data-project-category="ai">
+                <div class="project-content">
+                  <p class="project-meta">n8n · OpenAI API · Webhooks · APIs</p>
+                  <h3 class="project-title">AI Workflow Automation</h3>
+                  <ul class="project-list">
+                    <li>n8n workflow development with webhook triggers.</li>
+                    <li>AI-powered workflow integrations using OpenAI API.</li>
+                    <li>Automated social media publishing pipelines.</li>
+                    <li>Google Sheets, Telegram, and third-party REST API integrations.</li>
+                  </ul>
+                  <button type="button" class="project-action" data-modal-project="ai">
+                    <span>Inspect Architecture</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Bento Services Section -->
+          <section class="bento-section" id="bento-services">
+            <div class="bento-section-head">
+              <div>
+                <p class="bento-kicker">What I Offer</p>
+                <h2 class="bento-section-title">Services</h2>
+              </div>
+            </div>
+
+            <div class="services-grid">
+              <article class="service-card bento-surface">
+                <div class="service-top">
+                  <span class="service-index">01</span>
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg>
+                  </span>
+                </div>
+                <h3 class="service-title">AWS Cloud Infrastructure</h3>
+                <p class="service-desc">Cloud infrastructure setup, management, deployment, and optimization using AWS services.</p>
+                <p class="service-meta">EC2 · RDS · ELB · ECS · WAF · S3</p>
+              </article>
+
+              <article class="service-card bento-surface">
+                <div class="service-top">
+                  <span class="service-index">02</span>
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" /><rect width="20" height="8" x="2" y="14" rx="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg>
+                  </span>
+                </div>
+                <h3 class="service-title">DevOps &amp; Server Management</h3>
+                <p class="service-desc">Ubuntu server administration, Apache configuration, deployment, troubleshooting, and infrastructure maintenance.</p>
+                <p class="service-meta">Ubuntu · Apache · SSL · DNS · Cloudflare</p>
+              </article>
+
+              <article class="service-card bento-surface">
+                <div class="service-top">
+                  <span class="service-index">03</span>
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                  </span>
+                </div>
+                <h3 class="service-title">Web Development</h3>
+                <p class="service-desc">Building responsive websites, web applications, backend APIs, and database-driven systems using Laravel, Vue.js, and React.js.</p>
+                <p class="service-meta">Laravel · PHP · Vue.js · React.js · MySQL</p>
+              </article>
+
+              <article class="service-card bento-surface">
+                <div class="service-top">
+                  <span class="service-index">04</span>
+                  <span class="bento-orange-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="12" cy="18" r="3" /><path d="M8.5 7.5 10.5 15" /><path d="M15.5 7.5 13.5 15" /></svg>
+                  </span>
+                </div>
+                <h3 class="service-title">AI &amp; Workflow Automation</h3>
+                <p class="service-desc">Creating automated workflows using n8n, AI integrations, APIs, and webhooks to reduce repetitive manual tasks.</p>
+                <p class="service-meta">n8n · OpenAI API · Webhooks · Integrations</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Bento Skills Section -->
+          <section class="bento-section" id="bento-skills" data-skill-scope>
+            <div class="bento-section-head">
+              <div>
+                <p class="bento-kicker">Technical Capabilities</p>
+                <h2 class="bento-section-title">Skills &amp; Expertise</h2>
+              </div>
+              <div class="filter-bar" role="tablist" aria-label="Filter bento skills by category">
+                <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-skill-filter="all">All Skills</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="aws">AWS Cloud</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="devops">DevOps &amp; Servers</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="web">Web Development</button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">AI &amp; Automation</button>
+              </div>
+            </div>
+
+            <div class="skills-grid bento-skills-grid">
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Amazon EC2</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Amazon RDS</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">AWS WAF</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Elastic Load Balancing (ELB)</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Amazon ECS</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Amazon ElastiCache</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Amazon SQS</h3><p class="skill-cat">AWS Cloud</p></div></article>
+              <article class="skill-card" data-category="aws"><div class="skill-body"><h3 class="skill-name">Amazon S3</h3><p class="skill-cat">AWS Cloud</p></div></article>
+
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">Ubuntu / Linux Server Administration</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">Apache Web Server</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">Server Deployment and Maintenance</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">Application Hosting</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">DNS Configuration</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">SSL Configuration</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">Cloudflare DNS, CDN &amp; Security</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+              <article class="skill-card" data-category="devops"><div class="skill-body"><h3 class="skill-name">Server Troubleshooting</h3><p class="skill-cat">DevOps &amp; Servers</p></div></article>
+
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">PHP</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">Laravel</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">Vue.js</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">React.js</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">JavaScript</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">HTML5</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">CSS3</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">MySQL</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">REST API Development</h3><p class="skill-cat">Web Development</p></div></article>
+              <article class="skill-card" data-category="web"><div class="skill-body"><h3 class="skill-name">API Integration</h3><p class="skill-cat">Web Development</p></div></article>
+
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">n8n Workflow Automation</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">AI-Powered Automation</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">OpenAI API Integration</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">Webhooks</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">Third-Party API Integration</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">Automated Notifications</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+              <article class="skill-card" data-category="automation"><div class="skill-body"><h3 class="skill-name">Business Process Automation</h3><p class="skill-cat">AI &amp; Automation</p></div></article>
+            </div>
+          </section>
+
+          <!-- Bento About Section -->
+          <section class="bento-section" id="bento-about">
+            <div class="bento-section-head">
+              <div>
+                <p class="bento-kicker">Background &amp; Focus</p>
+                <h2 class="bento-section-title">About Me</h2>
+              </div>
+            </div>
+
+            <div class="bento-about-card bento-surface">
+              <div class="about-prose">
+                <p>
+                  I am a technology enthusiast and IT professional with practical experience in cloud computing, server infrastructure, application development, and workflow automation.
+                </p>
+                <p>
+                  My experience covers managing AWS cloud services, configuring and maintaining Ubuntu servers, deploying web applications, integrating APIs, and developing automation workflows using n8n.
+                </p>
+                <p>
+                  I also work as a freelance web developer, building backend APIs and frontend applications using modern development technologies.
+                </p>
+                <p>
+                  I enjoy solving technical problems, improving system performance, and developing solutions that help businesses operate more efficiently.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bento Contact Section -->
+          <section class="bento-section" id="bento-contact">
+            <div class="bento-section-head">
+              <div>
+                <p class="bento-kicker">Get In Touch</p>
+                <h2 class="bento-section-title">Let's Work Together</h2>
+              </div>
+            </div>
+
+            <div class="contact-layout">
+              <div class="bento-contact-card bento-surface">
+                <p class="contact-desc">
+                  Have a project in mind, need help managing your cloud infrastructure, developing a web application, or automating your business processes? Let's connect and discuss how I can help.
+                </p>
+
+                <div class="contact-details">
+                  <div class="contact-row">
+                    <span class="contact-label">Name</span>
+                    <span class="contact-value">Mark Angelo Tolentino</span>
+                  </div>
+                  <div class="contact-row">
+                    <span class="contact-label">Email</span>
+                    <div class="contact-email-group">
+                      <a href="mailto:mark.07tolentino@gmail.com" class="contact-link">mark.07tolentino@gmail.com</a>
+                      <button
+                        type="button"
+                        class="copy-btn"
+                        id="bento-copy-email-btn"
+                        data-copy-email="mark.07tolentino@gmail.com"
+                        aria-label="Copy email address"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                  <div class="contact-row">
+                    <span class="contact-label">OnlineJobs.ph</span>
+                    <a
+                      href="https://www.onlinejobs.ph/jobseekers/info/5569220"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-link"
+                    >
+                      onlinejobs.ph/jobseekers/info/5569220
+                    </a>
+                  </div>
+                  <div class="contact-row">
+                    <span class="contact-label">GitHub</span>
+                    <a
+                      href="https://github.com/mark-tolentino"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-link"
+                    >
+                      github.com/mark-tolentino
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <form class="contact-form bento-surface" id="bento-contact-form" data-contact-form novalidate>
+                <h3 class="form-title">Start a Conversation</h3>
+                <div class="form-group">
+                  <label for="bento-sender-name">Your Name</label>
+                  <input type="text" id="bento-sender-name" name="name" placeholder="Jane Doe" required autocomplete="name" />
+                </div>
+                <div class="form-group">
+                  <label for="bento-sender-email">Email Address</label>
+                  <input type="email" id="bento-sender-email" name="email" placeholder="jane@example.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                  <label for="bento-project-message">Project Details</label>
+                  <textarea id="bento-project-message" name="message" rows="4" placeholder="Briefly describe your infrastructure, web app, or automation goals..." required></textarea>
+                </div>
+                <div class="form-footer">
+                  <button type="submit" class="btn btn-primary btn-full">Compose Email Inquiry</button>
+                  <p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
 
     <!-- Architecture & Screenshot Inspection Modal -->
     <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -1529,6 +2656,46 @@
         <ul class="modal-list" id="modal-list"></ul>
         <div class="modal-actions">
           <a href="#contact" class="btn btn-primary" id="modal-contact-cta">Discuss Similar Solution</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Layout & Theme Switch Transition Loader -->
+    <div
+      class="transition-loader"
+      id="transition-loader"
+      role="status"
+      aria-live="polite"
+      aria-hidden="true"
+    >
+      <div class="transition-loader-panel">
+        <div class="transition-loader-orb">
+          <svg class="transition-loader-ring" viewBox="0 0 96 96" aria-hidden="true">
+            <circle class="transition-ring-track" cx="48" cy="48" r="44" />
+            <circle class="transition-ring-arc" cx="48" cy="48" r="44" />
+          </svg>
+          <div class="transition-loader-emblem">
+            <img
+              src="./src/assets/images/mat_logo_dark_1797257827419.jpg"
+              alt=""
+              class="logo-dark"
+              width="68"
+              height="68"
+              referrerpolicy="no-referrer"
+            />
+            <img
+              src="./src/assets/images/mat_logo_light_1797257827975.jpg"
+              alt=""
+              class="logo-light"
+              width="68"
+              height="68"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+        <p class="transition-loader-label" id="transition-loader-label">Updating view</p>
+        <div class="transition-loader-bar" aria-hidden="true">
+          <span class="transition-loader-bar-fill"></span>
         </div>
       </div>
     </div>
